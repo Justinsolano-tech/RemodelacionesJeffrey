@@ -1,13 +1,653 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>paginajeffre</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="es-CR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remodelaciones Jefrrey | Remodelaciones, Pintura, Pisos, Baños y Cocinas en Costa Rica</title>
+  <meta name="description"
+    content="Remodelaciones Jefrrey en Costa Rica. Especialistas en remodelaciones generales, pintura, instalación y renovación de pisos, remodelación de baños y cocinas. Solicite su cotización por WhatsApp." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#111113" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CR" />
+  <meta property="og:site_name" content="Remodelaciones Jefrrey" />
+  <meta property="og:title" content="Remodelaciones Jefrrey | Transformamos espacios en Costa Rica" />
+  <meta property="og:description"
+    content="Hacemos realidad tus ideas con trabajos de remodelación, pintura, pisos, baños y cocinas en Costa Rica. Conozca nuestros proyectos reales y solicite su cotización." />
+  <meta property="og:image" content="/images/Trabajos/IMG-20261126-WA0123.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Remodelaciones Jefrrey | Remodelaciones en Costa Rica" />
+  <meta name="twitter:description"
+    content="Trabajos profesionales de remodelación, pintura, pisos, baños y cocinas en Costa Rica." />
+  <meta name="twitter:image" content="/images/Trabajos/IMG-20261126-WA0123.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Tipografía Arquitectónica y Editorial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Preload Hero Image -->
+  <link rel="preload" as="image" href="/images/Trabajos/IMG-20261126-WA0123.jpg" />
+
+  <!-- Datos Estructurados LocalBusiness (Sin datos inventados) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "Remodelaciones Jefrrey",
+    "description": "En Remodelaciones Jefrrey nos dedicamos a transformar espacios y hacer realidad las ideas de nuestros clientes con trabajos de remodelación, pintura, pisos, baños y cocinas en Costa Rica.",
+    "areaServed": {
+      "@type": "Country",
+      "name": "Costa Rica"
+    },
+    "knowsAbout": [
+      "Remodelaciones generales",
+      "Pintura",
+      "Instalación y renovación de pisos",
+      "Remodelación de baños",
+      "Remodelación de cocinas"
+    ],
+    "image": "/images/Trabajos/IMG-20261126-WA0123.jpg"
+  }
+  </script>
+
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- ==================== A. HEADER ==================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Remodelaciones Jefrrey - Ir al inicio">
+        <span class="brand-monogram" aria-hidden="true">RJ</span>
+        <span class="brand-text">
+          <span class="brand-overline">Remodelaciones</span>
+          <span class="brand-name">Jefrrey</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#inicio" class="nav-link is-active">Inicio</a></li>
+          <li><a href="#servicios" class="nav-link">Servicios</a></li>
+          <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+          <li><a href="#antes-despues" class="nav-link">Antes y después</a></li>
+          <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+          <li><a href="#contacto" class="nav-link">Contacto</a></li>
+        </ul>
+        <div class="nav-mobile-cta">
+          <a href="#contacto" class="btn btn-gold btn-full js-whatsapp-cta" data-wa-context="Menu Móvil">
+            <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+            </svg>
+            <span>Cotizar por WhatsApp</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contacto" class="btn btn-outline-gold header-cta js-whatsapp-cta" data-wa-context="Encabezado">
+          <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+          </svg>
+          <span>Cotizar</span>
+        </a>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav"
+          aria-label="Abrir menú de navegación">
+          <span class="menu-toggle-bar"></span>
+          <span class="menu-toggle-bar"></span>
+          <span class="menu-toggle-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- ==================== B. HERO / PORTADA ==================== -->
+    <section class="hero-section" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <img src="/images/Trabajos/IMG-20261126-WA0123.jpg"
+          alt="Trabajo real de remodelación interior y cielorraso machihembrado por Remodelaciones Jefrrey"
+          class="hero-bg-img" id="hero-bg-img" fetchpriority="high" />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-content reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>Remodelaciones y Acabados &bull; Costa Rica</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            Transformamos espacios, <em>construimos nuevas experiencias.</em>
+          </h1>
+
+          <p class="hero-subtitle">
+            En Remodelaciones Jefrrey hacemos realidad tus ideas con trabajos de remodelación, pintura, pisos, baños y
+            cocinas.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#proyectos" class="btn btn-gold">
+              <span>Ver nuestros proyectos</span>
+              <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#contacto" class="btn btn-glass js-whatsapp-cta" data-wa-context="Portada Principal">
+              <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+              </svg>
+              <span>Solicitar cotización por WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Tarjeta lateral con selector sutil de escenas reales del portafolio -->
+        <aside class="hero-showcase reveal" aria-label="Vista previa de trabajos reales">
+          <div class="hero-showcase-header">
+            <span class="showcase-tag">Fotografías reales de obra</span>
+            <span class="showcase-location">Costa Rica</span>
+          </div>
+          <div class="hero-thumbs" id="hero-thumbs" role="group" aria-label="Seleccionar fotografía de portada">
+            <button type="button" class="hero-thumb is-active" data-hero-src="/images/Trabajos/IMG-20261126-WA0123.jpg"
+              data-hero-caption="Cielorraso acabado madera" aria-label="Ver fotografía: Cielorraso acabado madera">
+              <img src="/images/optimized/thumbs/IMG-20261126-WA0123.jpg" alt="Miniatura de cielorraso madera" />
+            </button>
+            <button type="button" class="hero-thumb" data-hero-src="/images/Trabajos/IMG-20261126-WA0114.jpg"
+              data-hero-caption="Instalación nivelada de pisos"
+              aria-label="Ver fotografía: Instalación nivelada de pisos">
+              <img src="/images/optimized/thumbs/IMG-20261126-WA0114.jpg" alt="Miniatura de instalación de piso" />
+            </button>
+            <button type="button" class="hero-thumb" data-hero-src="/images/Trabajos/IMG-20261126-WA0073.jpg"
+              data-hero-caption="Renovación de pintura exterior"
+              aria-label="Ver fotografía: Renovación de pintura exterior">
+              <img src="/images/optimized/thumbs/IMG-20261126-WA0073.jpg" alt="Miniatura de fachada pintada" />
+            </button>
+            <button type="button" class="hero-thumb" data-hero-src="/images/Trabajos/IMG-20261126-WA0060.jpg"
+              data-hero-caption="Cubiertas y ampliaciones" aria-label="Ver fotografía: Cubiertas y ampliaciones">
+              <img src="/images/optimized/thumbs/IMG-20261126-WA0060.jpg" alt="Miniatura de cubierta nueva" />
+            </button>
+          </div>
+          <p class="hero-caption" id="hero-caption">Cielorraso acabado madera</p>
+        </aside>
+      </div>
+
+      <div class="hero-specialties">
+        <div class="container hero-specialties-inner">
+          <span>Remodelaciones generales</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>Pintura</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>Pisos</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>Baños</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>Cocinas</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== C. SERVICIOS ==================== -->
+    <section class="section services-section" id="servicios" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>Nuestras Especialidades</span>
+          </div>
+          <div class="section-header-split">
+            <h2 id="services-title" class="section-title">
+              Soluciones constructivas y acabados con atención al detalle
+            </h2>
+            <p class="section-lead">
+              Ejecutamos cada proyecto enfocándonos en la preparación correcta de las superficies, la alineación precisa
+              y una terminación limpia.
+            </p>
+          </div>
+        </div>
+
+        <div class="services-grid" id="services-grid">
+          <!-- Renderizado dinámicamente desde src/data/config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== E. ANTES Y DESPUÉS ==================== -->
+    <section class="section dark-section ba-section" id="antes-despues" aria-labelledby="ba-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow eyebrow-gold">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>Transformaciones Reales</span>
+          </div>
+          <div class="section-header-split">
+            <h2 id="ba-title" class="section-title text-light">
+              Antes y después: la diferencia de un buen acabado
+            </h2>
+            <p class="section-lead text-muted-light">
+              Deslice el control horizontal sobre cada fotografía para comparar el estado previo del espacio con el
+              resultado entregado.
+            </p>
+          </div>
+        </div>
+
+        <div class="ba-grid" id="ba-grid">
+          <!-- Comparadores interactivos generados desde BEFORE_AFTER_PAIRS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== D. GALERÍA DE PROYECTOS ==================== -->
+    <section class="section gallery-section" id="proyectos" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>Portafolio Fotográfico</span>
+          </div>
+          <div class="section-header-split">
+            <h2 id="gallery-title" class="section-title">
+              Trabajos realizados y procesos de obra
+            </h2>
+            <p class="section-lead">
+              Explore nuestra galería real de proyectos ejecutados. Seleccione cualquier imagen para inspeccionar los
+              detalles en alta resolución.
+            </p>
+          </div>
+        </div>
+
+        <!-- Filtros por categoría -->
+        <div class="gallery-toolbar reveal">
+          <div class="gallery-filters" id="gallery-filters" role="tablist" aria-label="Filtrar proyectos por categoría">
+            <!-- Botones generados dinámicamente -->
+          </div>
+          <p class="gallery-counter" id="gallery-counter" aria-live="polite"></p>
+        </div>
+
+        <!-- Grid tipo Masonry / Editorial -->
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Fotografías renderizadas dinámicamente -->
+        </div>
+
+        <div class="gallery-load-more-wrap" id="gallery-more-wrap">
+          <button type="button" class="btn btn-outline-dark" id="gallery-load-more">
+            <span>Mostrar todas las fotografías</span>
+          </button>
+        </div>
+
+        <!-- Recorridos breves en video de acabados reales -->
+        <div class="videos-subsection reveal" id="videos-subsection">
+          <div class="videos-header">
+            <div>
+              <span class="eyebrow-small">Recorridos en sitio</span>
+              <h3 class="videos-title">Detalles de acabados en video</h3>
+            </div>
+            <p class="videos-note">Registros directos en obra sin edición artificial.</p>
+          </div>
+          <div class="videos-grid" id="videos-grid">
+            <!-- Videos renderizados desde PROJECT_VIDEOS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== F. SOBRE NOSOTROS ==================== -->
+    <section class="section about-section" id="nosotros" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-layout">
+          <div class="about-visuals reveal">
+            <figure class="about-img-primary">
+              <img src="/images/Trabajos/IMG-20261126-WA0132.jpg"
+                alt="Detalle de enchape cerámico en pared y acabado interior realizado por Remodelaciones Jefrrey"
+                loading="lazy" />
+            </figure>
+            <figure class="about-img-secondary">
+              <img src="/images/Trabajos/IMG-20261126-WA0112.jpg"
+                alt="Proceso de nivelación milimétrica en instalación de piso cerámico" loading="lazy" />
+              <figcaption class="about-badge">
+                <span class="about-badge-title">Compromiso en obra</span>
+                <span class="about-badge-sub">Cuidado en cada etapa del proceso</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="about-content reveal">
+            <div class="eyebrow">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              <span>Sobre Nosotros</span>
+            </div>
+
+            <h2 id="about-title" class="section-title">
+              Dedicación por los buenos acabados en cada espacio
+            </h2>
+
+            <p class="about-statement">
+              En Remodelaciones Jefrrey nos dedicamos a transformar espacios y hacer realidad las ideas de nuestros
+              clientes. Realizamos trabajos de remodelación y acabados, cuidando cada detalle para ofrecer resultados
+              que respondan a las necesidades de cada proyecto.
+            </p>
+
+            <div class="about-pillars">
+              <div class="pillar-item">
+                <span class="pillar-num" aria-hidden="true">01</span>
+                <div>
+                  <h3 class="pillar-title">Atención directa y clara</h3>
+                  <p class="pillar-desc">Escuchamos sus requerimientos para proponer soluciones prácticas y ajustadas a
+                    su espacio.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-num" aria-hidden="true">02</span>
+                <div>
+                  <h3 class="pillar-title">Preparación técnica</h3>
+                  <p class="pillar-desc">Desde el resane y la nivelación hasta el acabado final, trabajamos cada base
+                    con orden.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-num" aria-hidden="true">03</span>
+                <div>
+                  <h3 class="pillar-title">Versatilidad residencial y general</h3>
+                  <p class="pillar-desc">Atendemos proyectos de remodelación general, pintura, pisos, baños y cocinas en
+                    Costa Rica.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-cta-row">
+              <a href="#contacto" class="btn btn-dark">Conversar sobre su proyecto</a>
+              <a href="#proyectos" class="link-arrow">Explorar portafolio completo &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== G. CONTACTO ==================== -->
+    <section class="section dark-section contact-section" id="contacto" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-info reveal">
+            <div class="eyebrow eyebrow-gold">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              <span>Solicitar Cotización</span>
+            </div>
+
+            <h2 id="contact-title" class="section-title text-light">
+              ¿Tiene un proyecto en mente? Hagámoslo realidad.
+            </h2>
+
+            <p class="contact-lead">
+              Cuéntenos qué espacio desea renovar o mejorar. Puede escribirnos directamente por WhatsApp o completar el
+              formulario para preparar su consulta detallada en segundos.
+            </p>
+
+            <div class="contact-direct-card">
+              <div class="contact-direct-header">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Atención directa por WhatsApp</span>
+              </div>
+              <p class="contact-direct-text">
+                Envíe fotografías del área o descríbanos el trabajo que necesita para brindarle una orientación clara.
+              </p>
+              <a href="#contacto" class="btn btn-gold btn-full js-whatsapp-cta" data-wa-context="Sección de Contacto">
+                <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+                </svg>
+                <span>Iniciar conversación en WhatsApp</span>
+              </a>
+            </div>
+
+            <dl class="contact-meta">
+              <div class="contact-meta-item">
+                <dt>Ubicación</dt>
+                <dd>Costa Rica</dd>
+              </div>
+              <div class="contact-meta-item">
+                <dt>Servicios disponibles</dt>
+                <dd>Remodelaciones, Pintura, Pisos, Baños y Cocinas</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="contact-form-card reveal">
+            <h3 class="form-card-title">Detalles de su cotización</h3>
+            <p class="form-card-subtitle">
+              Al enviar, se abrirá WhatsApp con su mensaje estructurado listo para enviar directamente a Remodelaciones
+              Jefrrey.
+            </p>
+
+            <form id="quote-form" class="quote-form" novalidate>
+              <div class="form-group">
+                <label for="client-name">Nombre completo <span aria-hidden="true">*</span></label>
+                <input type="text" id="client-name" name="name" placeholder="Ej. Carlos Rodríguez" required
+                  autocomplete="name" />
+                <span class="field-error" id="error-name" role="alert"></span>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="client-phone">Número de teléfono <span aria-hidden="true">*</span></label>
+                  <input type="tel" id="client-phone" name="phone" placeholder="Ej. 8888-8888" required
+                    autocomplete="tel" />
+                  <span class="field-error" id="error-phone" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="work-type">Tipo de trabajo <span aria-hidden="true">*</span></label>
+                  <select id="work-type" name="workType" required>
+                    <option value="" disabled selected>Seleccione un servicio</option>
+                    <option value="Remodelaciones generales">Remodelaciones generales</option>
+                    <option value="Pintura">Pintura</option>
+                    <option value="Instalación o renovación de pisos">Instalación o renovación de pisos</option>
+                    <option value="Remodelación de baño">Remodelación de baño</option>
+                    <option value="Remodelación de cocina">Remodelación de cocina</option>
+                    <option value="Varios servicios combinados">Varios servicios combinados</option>
+                  </select>
+                  <span class="field-error" id="error-workType" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="project-desc">Descripción del proyecto <span aria-hidden="true">*</span></label>
+                <textarea id="project-desc" name="description" rows="4"
+                  placeholder="Cuéntenos brevemente qué desea realizar, ubicación aproximada en Costa Rica y cualquier detalle relevante..."
+                  required></textarea>
+                <span class="field-error" id="error-description" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn btn-gold btn-full form-submit-btn">
+                <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+                </svg>
+                <span>Preparar mensaje y abrir WhatsApp</span>
+              </button>
+
+              <p class="form-privacy-note">
+                Sus datos no se almacenan en servidores externos; se utilizan únicamente para redactar su mensaje de
+                WhatsApp.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== H. FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#inicio" class="brand footer-brand">
+            <span class="brand-monogram" aria-hidden="true">RJ</span>
+            <span class="brand-text">
+              <span class="brand-overline">Remodelaciones</span>
+              <span class="brand-name">Jefrrey</span>
+            </span>
+          </a>
+          <p class="footer-desc">
+            Transformamos espacios y cuidamos cada detalle en trabajos de remodelación y acabados residenciales y
+            generales.
+          </p>
+          <p class="footer-location">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <path d="M12 21s-7-5.686-7-11a7 7 0 1 1 14 0c0 5.314-7 11-7 11z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+            <span>Costa Rica</span>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Servicios</h3>
+          <ul class="footer-links">
+            <li><a href="#servicios">Remodelaciones generales</a></li>
+            <li><a href="#servicios">Pintura</a></li>
+            <li><a href="#servicios">Instalación y renovación de pisos</a></li>
+            <li><a href="#servicios">Remodelación de baños</a></li>
+            <li><a href="#servicios">Remodelación de cocinas</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Navegación</h3>
+          <ul class="footer-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#antes-despues">Antes y después</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Contacto Directo</h3>
+          <p class="footer-cta-note">Solicite información o cotización para su próximo proyecto.</p>
+          <a href="#contacto" class="btn btn-outline-gold js-whatsapp-cta" data-wa-context="Pie de página">
+            <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+            </svg>
+            <span>Escribir por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year"></span> Remodelaciones Jefrrey. Todos los derechos reservados.</p>
+        <p class="footer-country">Costa Rica</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante discreto de WhatsApp -->
+  <a href="#contacto" class="whatsapp-fab js-whatsapp-cta" data-wa-context="Botón flotante"
+    aria-label="Solicitar cotización por WhatsApp">
+    <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+    </svg>
+    <span class="whatsapp-fab-label">Cotizar</span>
+  </a>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-labelledby="lightbox-title">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <header class="lightbox-topbar">
+        <div class="lightbox-meta">
+          <span class="lightbox-category" id="lightbox-category"></span>
+          <span class="lightbox-count" id="lightbox-count"></span>
+        </div>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar vista ampliada">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Fotografía anterior">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        <figure class="lightbox-figure">
+          <img src="" alt="" id="lightbox-img" class="lightbox-img" />
+          <figcaption class="lightbox-caption">
+            <h3 id="lightbox-title" class="lightbox-title"></h3>
+            <a href="#contacto" class="lightbox-quote-link" id="lightbox-quote-btn">
+              Consultar por un trabajo similar &rarr;
+            </a>
+          </figcaption>
+        </figure>
+
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Fotografía siguiente">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE AVISO WHATSAPP PENDIENTE ==================== -->
+  <div class="wa-modal" id="wa-modal" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-labelledby="wa-modal-title">
+    <div class="wa-modal-backdrop" id="wa-modal-backdrop"></div>
+    <div class="wa-modal-card">
+      <div class="wa-modal-header">
+        <span class="eyebrow-small">Configuración de WhatsApp</span>
+        <button type="button" class="wa-modal-close" id="wa-modal-close" aria-label="Cerrar aviso">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <h3 id="wa-modal-title" class="wa-modal-title">Número telefónico pendiente de configurar</h3>
+      <p class="wa-modal-desc">
+        Su mensaje para <strong>Remodelaciones Jefrrey</strong> ya está listo, pero el número oficial de WhatsApp aún
+        está configurado como pendiente en <code>src/data/config.js</code> (<code>WHATSAPP_NUMBER</code>).
+      </p>
+      <div class="wa-modal-preview-label">Mensaje preparado:</div>
+      <pre class="wa-modal-preview" id="wa-modal-preview"></pre>
+      <div class="wa-modal-actions">
+        <button type="button" class="btn btn-gold" id="wa-copy-btn">Copiar mensaje</button>
+        <button type="button" class="btn btn-outline-light" id="wa-modal-ok">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
 </html>
