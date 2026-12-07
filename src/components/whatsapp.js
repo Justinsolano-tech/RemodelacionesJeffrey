@@ -184,7 +184,7 @@ function initQuoteForm() {
     if (!valid) return;
 
     const composedMessage = [
-      'Hola, encontré Remodelaciones Jefrrey en su página web y me gustaría solicitar una cotización:',
+      'Hola, encontré Remodelaciones Jeffrey en su página web y me gustaría solicitar una cotización:',
       '',
       `• Nombre: ${nameVal}`,
       `• Teléfono: ${phoneVal}`,

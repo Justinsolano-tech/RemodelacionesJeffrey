@@ -55,7 +55,7 @@ export function initServices() {
       if (match) workTypeSelect.value = match.value;
     }
 
-    const msg = `Hola, encontré Remodelaciones Jefrrey en su página web y me gustaría solicitar información sobre un trabajo de ${title.toLowerCase()}.`;
+    const msg = `Hola, encontré Remodelaciones Jeffrey en su página web y me gustaría solicitar información sobre un trabajo de ${title.toLowerCase()}.`;
     openWhatsAppWithMessage(msg);
   });
 }

@@ -1,6 +1,6 @@
-# Remodelaciones Jefrrey — Sitio Web Comercial
+# Remodelaciones Jeffrey — Sitio Web Comercial
 
-Sitio web comercial desarrollado con **Vite**, **HTML5 semántico**, **CSS3** y **Vanilla JavaScript (ES6+)** para **Remodelaciones Jefrrey** (Costa Rica).
+Sitio web comercial desarrollado con **Vite**, **HTML5 semántico**, **CSS3** y **Vanilla JavaScript (ES6+)** para **Remodelaciones Jeffrey** (Costa Rica).
 
 ## Estructura principal
 

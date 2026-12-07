@@ -1,5 +1,5 @@
 /**
- * CONFIGURACIÓN CENTRALIZADA - REMODELACIONES JEFRREY
+ * CONFIGURACIÓN CENTRALIZADA - REMODELACIONES JEFFREY
  * ====================================================
  * Para activar el contacto directo por WhatsApp:
  * 1. Coloque el número telefónico completo incluyendo el código de país (506 para Costa Rica),
@@ -9,8 +9,8 @@
  */
 
 export const SITE_CONFIG = {
-  businessName: 'Remodelaciones Jefrrey',
-  shortName: 'Jefrrey',
+  businessName: 'Remodelaciones Jeffrey',
+  shortName: 'Jeffrey',
   location: 'Costa Rica',
 
   // =========================================================================
@@ -21,7 +21,7 @@ export const SITE_CONFIG = {
 
   // Mensaje predeterminado para los botones generales de WhatsApp
   defaultWhatsAppMessage:
-    'Hola, encontré Remodelaciones Jefrrey en su página web y me gustaría solicitar información sobre un trabajo de remodelación.',
+    'Hola, encontré Remodelaciones Jeffrey en su página web y me gustaría solicitar información sobre un trabajo de remodelación.',
 
   // Rutas base para las fotografías del portafolio
   paths: {
@@ -39,7 +39,7 @@ export const SITE_CONFIG = {
       description:
         'Renovación integral de espacios residenciales y comerciales, techos, cielorrasos, cerramientos, estructuras y mejoras constructivas con acabados limpios.',
       image: 'IMG-20261126-WA0123.jpg',
-      imageAlt: 'Acabado de cielorraso machihembrado en remodelación interior por Remodelaciones Jefrrey',
+      imageAlt: 'Acabado de cielorraso machihembrado en remodelación interior por Remodelaciones Jeffrey',
       filterCategory: 'remodelaciones',
     },
     {

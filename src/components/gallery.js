@@ -234,7 +234,7 @@ export function initGallery() {
     const item = currentFilteredList[activeLightboxIndex];
     closeLightbox();
     const msg = item
-      ? `Hola, encontré Remodelaciones Jefrrey en su página web. Vi su proyecto "${item.title}" y me gustaría solicitar una cotización para un trabajo similar.`
+      ? `Hola, encontré Remodelaciones Jeffrey en su página web. Vi su proyecto "${item.title}" y me gustaría solicitar una cotización para un trabajo similar.`
       : undefined;
     openWhatsAppWithMessage(msg);
   });

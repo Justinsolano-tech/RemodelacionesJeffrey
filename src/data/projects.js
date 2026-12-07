@@ -172,7 +172,7 @@ const RAW_GALLERY_ITEMS = [
     stage: 'despues',
     aspect: 'landscape',
     featured: true,
-    alt: 'Cielorraso interior en tablilla tono madera con molduras perimetrales instalado por Remodelaciones Jefrrey',
+    alt: 'Cielorraso interior en tablilla tono madera con molduras perimetrales instalado por Remodelaciones Jeffrey',
   },
   {
     id: 'proj-02',
