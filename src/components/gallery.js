@@ -1,29 +1,18 @@
+import { CATEGORY_DEFINITIONS, STAGE_DEFINITIONS } from '../data/config.js';
 import {
   GALLERY_CATEGORIES,
   GALLERY_ITEMS,
   PROJECT_VIDEOS,
 } from '../data/projects.js';
+import { createEl, setBackgroundInert, trapTabFocus } from '../utils/dom.js';
 import { openWhatsAppWithMessage } from './whatsapp.js';
 
 const INITIAL_LIMIT = 18;
 
-const CATEGORY_LABELS = {
-  remodelaciones: 'Remodelaciones generales',
-  pintura: 'Pintura',
-  pisos: 'Pisos',
-  banos: 'Baños',
-  cocinas: 'Cocinas',
-};
-
-const STAGE_LABELS = {
-  despues: 'Acabado final',
-  antes: 'Antes / Proceso',
-  proceso: 'En ejecución',
-};
-
 /**
- * Inicializa la galería filtrable, el Lightbox de alta resolución con teclado/swipe
- * y la subsección de videos reales.
+ * Inicializa la galería filtrable accesible (`aria-pressed`), el Lightbox modal
+ * con focus trap y restauración de foco, y la subsección de videos reales con audio
+ * habilitado y pausa automática de otros reproductores activos.
  */
 export function initGallery() {
   const filtersContainer = document.getElementById('gallery-filters');
@@ -55,24 +44,29 @@ export function initGallery() {
       return !(cat.hideIfEmpty && count === 0);
     });
 
-    filtersContainer.innerHTML = visibleCategories
-      .map((cat) => {
-        const count = getCountForCategory(cat.id);
-        const isActive = cat.id === activeCategory;
-        return `
-          <button
-            type="button"
-            role="tab"
-            aria-selected="${isActive}"
-            class="filter-btn ${isActive ? 'is-active' : ''}"
-            data-filter="${cat.id}"
-          >
-            ${cat.label}
-            <span class="filter-count">(${count})</span>
-          </button>
-        `;
-      })
-      .join('');
+    const buttons = visibleCategories.map((cat) => {
+      const count = getCountForCategory(cat.id);
+      const isActive = cat.id === activeCategory;
+      return createEl(
+        'button',
+        {
+          type: 'button',
+          'aria-pressed': String(isActive),
+          className: `filter-btn ${isActive ? 'is-active' : ''}`.trim(),
+          dataset: { filter: cat.id },
+        },
+        [
+          cat.label,
+          ' ',
+          createEl('span', {
+            className: 'filter-count',
+            text: `(${count})`,
+          }),
+        ]
+      );
+    });
+
+    filtersContainer.replaceChildren(...buttons);
   }
 
   function renderGallery() {
@@ -84,44 +78,49 @@ export function initGallery() {
       ? currentFilteredList
       : currentFilteredList.slice(0, INITIAL_LIMIT);
 
-    gridContainer.innerHTML = visibleItems
-      .map((item, idx) => {
-        const aspectClass =
-          item.aspect === 'portrait'
-            ? 'is-portrait'
-            : item.aspect === 'wide'
-            ? 'is-wide'
-            : '';
+    const itemNodes = visibleItems.map((item, idx) => {
+      const aspectClass =
+        item.aspect === 'portrait'
+          ? 'is-portrait'
+          : item.aspect === 'wide'
+          ? 'is-wide'
+          : '';
 
-        const stageLabel = STAGE_LABELS[item.stage] || '';
-        const catLabel = CATEGORY_LABELS[item.category] || 'Remodelación';
+      const stageLabel = STAGE_DEFINITIONS[item.stage]?.label || '';
+      const catLabel = CATEGORY_DEFINITIONS[item.category]?.label || 'Remodelación';
 
-        return `
-          <button
-            type="button"
-            class="gallery-item ${aspectClass}"
-            data-index="${idx}"
-            aria-label="Ampliar fotografía: ${item.title}"
-          >
-            <img
-              src="${item.thumb}"
-              alt="${item.alt}"
-              loading="lazy"
-              decoding="async"
-            />
-            ${
-              stageLabel
-                ? `<span class="gallery-stage-pill is-${item.stage}">${stageLabel}</span>`
-                : ''
-            }
-            <span class="gallery-item-overlay">
-              <span class="gallery-item-cat">${catLabel}</span>
-              <span class="gallery-item-title">${item.title}</span>
-            </span>
-          </button>
-        `;
-      })
-      .join('');
+      return createEl(
+        'button',
+        {
+          type: 'button',
+          className: `gallery-item ${aspectClass}`.trim(),
+          dataset: { index: idx },
+          'aria-label': `Ampliar fotografía: ${item.title} (${catLabel})`,
+        },
+        [
+          createEl('img', {
+            src: item.thumb,
+            width: item.thumbWidth,
+            height: item.thumbHeight,
+            alt: item.alt,
+            loading: 'lazy',
+            decoding: 'async',
+          }),
+          stageLabel
+            ? createEl('span', {
+                className: `gallery-stage-pill is-${item.stage}`,
+                text: stageLabel,
+              })
+            : null,
+          createEl('span', { className: 'gallery-item-overlay' }, [
+            createEl('span', { className: 'gallery-item-cat', text: catLabel }),
+            createEl('span', { className: 'gallery-item-title', text: item.title }),
+          ]),
+        ]
+      );
+    });
+
+    gridContainer.replaceChildren(...itemNodes);
 
     if (counterEl) {
       counterEl.textContent = `Mostrando ${visibleItems.length} de ${currentFilteredList.length} fotografías reales`;
@@ -131,7 +130,10 @@ export function initGallery() {
       const remaining = currentFilteredList.length - visibleItems.length;
       if (remaining > 0) {
         loadMoreWrap.hidden = false;
-        loadMoreBtn.querySelector('span').textContent = `Ver las ${remaining} fotografías restantes`;
+        const labelSpan = loadMoreBtn.querySelector('span');
+        if (labelSpan) {
+          labelSpan.textContent = `Ver las ${remaining} fotografías restantes`;
+        }
       } else {
         loadMoreWrap.hidden = true;
       }
@@ -148,14 +150,23 @@ export function initGallery() {
     showAll = false;
     renderFilters();
     renderGallery();
+
+    // Preservar el foco en el botón recién actualizado para usuarios de teclado
+    const updatedBtn = filtersContainer.querySelector(`[data-filter="${CSS.escape(nextFilter)}"]`);
+    updatedBtn?.focus();
   });
 
   loadMoreBtn?.addEventListener('click', () => {
+    const previousCount = gridContainer.children.length;
     showAll = true;
     renderGallery();
+    const nextFocusable = gridContainer.children[previousCount];
+    if (nextFocusable instanceof HTMLElement) {
+      nextFocusable.focus();
+    }
   });
 
-  // Lightbox
+  // Lightbox accesible con bloqueo de fondo (inert) y focus trap
   const lightbox = document.getElementById('lightbox');
   const lbBackdrop = document.getElementById('lightbox-backdrop');
   const lbClose = document.getElementById('lightbox-close');
@@ -175,39 +186,46 @@ export function initGallery() {
 
     lbImg.src = item.src;
     lbImg.alt = item.alt;
+    lbImg.setAttribute('width', String(item.width));
+    lbImg.setAttribute('height', String(item.height));
+
     if (lbTitle) lbTitle.textContent = item.title;
     if (lbCategory) {
-      lbCategory.textContent = CATEGORY_LABELS[item.category] || 'Proyecto';
+      lbCategory.textContent = CATEGORY_DEFINITIONS[item.category]?.label || 'Proyecto';
     }
     if (lbCount) {
       lbCount.textContent = `${activeLightboxIndex + 1} / ${currentFilteredList.length}`;
     }
 
-    // Precargar siguiente imagen para navegación instantánea
+    // Precargar siguiente imagen de alta resolución para navegación instantánea
     const nextIdx = (activeLightboxIndex + 1) % currentFilteredList.length;
     const preload = new Image();
     preload.src = currentFilteredList[nextIdx].src;
   }
 
-  function openLightbox(index) {
+  function openLightbox(index, triggerEl) {
     if (!lightbox) return;
-    lastFocusedEl = document.activeElement;
+    lastFocusedEl = triggerEl instanceof HTMLElement ? triggerEl : document.activeElement;
     activeLightboxIndex = index;
     updateLightboxSlide();
     lightbox.classList.add('is-open');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.classList.add('is-locked');
+    setBackgroundInert(lightbox, true);
     lbClose?.focus();
   }
 
-  function closeLightbox() {
-    if (!lightbox) return;
+  function closeLightbox({ restoreFocus = true } = {}) {
+    if (!lightbox || !lightbox.classList.contains('is-open')) return;
     lightbox.classList.remove('is-open');
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('is-locked');
-    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+    setBackgroundInert(lightbox, false);
+
+    if (restoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
       lastFocusedEl.focus();
     }
+    lastFocusedEl = null;
   }
 
   function stepLightbox(delta) {
@@ -221,30 +239,44 @@ export function initGallery() {
     const card = e.target.closest('.gallery-item');
     if (!card) return;
     const idx = Number(card.dataset.index || 0);
-    openLightbox(idx);
+    openLightbox(idx, card);
   });
 
-  lbClose?.addEventListener('click', closeLightbox);
-  lbBackdrop?.addEventListener('click', closeLightbox);
+  lbClose?.addEventListener('click', () => closeLightbox({ restoreFocus: true }));
+  lbBackdrop?.addEventListener('click', () => closeLightbox({ restoreFocus: true }));
   lbPrev?.addEventListener('click', () => stepLightbox(-1));
   lbNext?.addEventListener('click', () => stepLightbox(1));
 
   lbQuoteBtn?.addEventListener('click', (e) => {
     e.preventDefault();
     const item = currentFilteredList[activeLightboxIndex];
-    closeLightbox();
+    const triggerToRestore = lastFocusedEl;
+    closeLightbox({ restoreFocus: false });
     const msg = item
       ? `Hola, encontré Remodelaciones Jeffrey en su página web. Vi su proyecto "${item.title}" y me gustaría solicitar una cotización para un trabajo similar.`
       : undefined;
-    openWhatsAppWithMessage(msg);
+    openWhatsAppWithMessage(msg, triggerToRestore);
   });
 
-  // Navegación por teclado en Lightbox
+  // Navegación por teclado y trampa de foco en Lightbox
   document.addEventListener('keydown', (e) => {
     if (!lightbox?.classList.contains('is-open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') stepLightbox(-1);
-    if (e.key === 'ArrowRight') stepLightbox(1);
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeLightbox({ restoreFocus: true });
+      return;
+    }
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      stepLightbox(-1);
+      return;
+    }
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepLightbox(1);
+      return;
+    }
+    trapTabFocus(e, lightbox);
   });
 
   // Gestos táctiles (swipe) en Lightbox móvil
@@ -268,30 +300,46 @@ export function initGallery() {
     { passive: true }
   );
 
-  // Videos reales de acabados
+  // Videos reales de acabados (con pista de audio activa bajo demanda y pausa mutua)
   if (videosGrid) {
-    videosGrid.innerHTML = PROJECT_VIDEOS.map(
-      (vid) => `
-        <article class="video-card">
-          <div class="video-player-wrap">
-            <video
-              controls
-              preload="metadata"
-              playsinline
-              muted
-              poster="${vid.poster}"
-            >
-              <source src="${vid.src}" type="video/mp4" />
-              Su navegador no soporta reproducción de video HTML5.
-            </video>
-          </div>
-          <div class="video-meta">
-            <h4>${vid.title}</h4>
-            <p>${vid.subtitle}</p>
-          </div>
-        </article>
-      `
-    ).join('');
+    const videoCards = PROJECT_VIDEOS.map((vid) => {
+      const videoEl = createEl(
+        'video',
+        {
+          controls: true,
+          preload: 'metadata',
+          playsinline: true,
+          poster: vid.poster,
+          'aria-label': vid.title,
+        },
+        [
+          createEl('source', { src: vid.src, type: 'video/mp4' }),
+          'Su navegador no soporta reproducción de video HTML5.',
+        ]
+      );
+
+      return createEl('article', { className: 'video-card' }, [
+        createEl('div', { className: 'video-player-wrap' }, [videoEl]),
+        createEl('div', { className: 'video-meta' }, [
+          createEl('h4', { text: vid.title }),
+          createEl('p', { text: vid.subtitle }),
+        ]),
+      ]);
+    });
+
+    videosGrid.replaceChildren(...videoCards);
+
+    // Pausar otros videos cuando comienza la reproducción de uno nuevo
+    const videoEls = videosGrid.querySelectorAll('video');
+    videoEls.forEach((vidEl) => {
+      vidEl.addEventListener('play', () => {
+        videoEls.forEach((other) => {
+          if (other !== vidEl && !other.paused) {
+            other.pause();
+          }
+        });
+      });
+    });
   }
 
   renderFilters();

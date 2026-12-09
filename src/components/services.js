@@ -1,61 +1,105 @@
-import { SITE_CONFIG } from '../data/config.js';
-import { openWhatsAppWithMessage } from './whatsapp.js';
+import { SITE_CONFIG, resolveImageAsset } from '../data/config.js';
+import { createEl } from '../utils/dom.js';
+import { observeRevealElements } from './navigation.js';
+import { openWhatsAppWithMessage, selectServiceInQuoteForm } from './whatsapp.js';
 
 /**
- * Renderiza las tarjetas de los 5 servicios confirmados usando fotografías reales.
+ * Renderiza las tarjetas de los 5 servicios confirmados usando nodos DOM seguros,
+ * miniaturas optimizadas con `srcset` y dimensiones intrínsecas, badges configurados
+ * y acciones diferenciadas entre preseleccionar el formulario o consultar por WhatsApp.
  */
 export function initServices() {
   const grid = document.getElementById('services-grid');
   if (!grid) return;
 
-  const workTypeSelect = document.getElementById('work-type');
+  const cards = SITE_CONFIG.services.map((service) => {
+    const imgAsset = resolveImageAsset(service.image);
 
-  grid.innerHTML = SITE_CONFIG.services
-    .map(
-      (service) => `
-      <article class="service-card reveal" data-service-id="${service.id}">
-        <div class="service-media">
-          <img
-            src="${SITE_CONFIG.paths.originals}/${service.image}"
-            alt="${service.imageAlt}"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="service-num" aria-hidden="true">${service.number}</span>
-        </div>
-        <div class="service-body">
-          <h3 class="service-title">${service.title}</h3>
-          <p class="service-desc">${service.description}</p>
-          <div class="service-footer">
-            <button
-              type="button"
-              class="service-action js-service-quote"
-              data-service-title="${service.title}"
-            >
-              <span>Solicitar cotización</span>
-              <span aria-hidden="true">&rarr;</span>
-            </button>
-          </div>
-        </div>
-      </article>
-    `
-    )
-    .join('');
+    const mediaChildren = [
+      createEl('img', {
+        src: imgAsset.thumb,
+        srcset: imgAsset.srcset,
+        sizes: '(min-width: 1080px) 420px, (min-width: 680px) 46vw, 92vw',
+        width: imgAsset.thumbWidth,
+        height: imgAsset.thumbHeight,
+        alt: service.imageAlt,
+        loading: 'lazy',
+        decoding: 'async',
+      }),
+      createEl('span', {
+        className: 'service-num',
+        'aria-hidden': 'true',
+        text: service.number,
+      }),
+    ];
 
-  grid.addEventListener('click', (e) => {
-    const btn = e.target.closest('.js-service-quote');
-    if (!btn) return;
-    const title = btn.dataset.serviceTitle || 'Remodelación';
-
-    // Preseleccionar en el formulario si el usuario prefiere llenarlo o abrir WhatsApp directo
-    if (workTypeSelect) {
-      const match = Array.from(workTypeSelect.options).find((opt) =>
-        opt.value.toLowerCase().includes(title.toLowerCase().slice(0, 5))
+    if (service.badge) {
+      mediaChildren.push(
+        createEl('span', {
+          className: 'service-badge',
+          text: service.badge,
+        })
       );
-      if (match) workTypeSelect.value = match.value;
     }
 
-    const msg = `Hola, encontré Remodelaciones Jeffrey en su página web y me gustaría solicitar información sobre un trabajo de ${title.toLowerCase()}.`;
-    openWhatsAppWithMessage(msg);
+    const whatsappMsg = `Hola, encontré Remodelaciones Jeffrey en su página web y me gustaría solicitar información sobre un trabajo de ${service.title.toLowerCase()}.`;
+
+    return createEl(
+      'article',
+      {
+        className: 'service-card reveal',
+        dataset: { serviceId: service.id },
+      },
+      [
+        createEl('div', { className: 'service-media' }, mediaChildren),
+        createEl('div', { className: 'service-body' }, [
+          createEl('h3', { className: 'service-title', text: service.title }),
+          createEl('p', { className: 'service-desc', text: service.description }),
+          createEl('div', { className: 'service-footer' }, [
+            createEl(
+              'button',
+              {
+                type: 'button',
+                className: 'service-action js-service-quote',
+                dataset: { serviceId: service.id },
+              },
+              [
+                createEl('span', { text: 'Solicitar cotización' }),
+                createEl('span', { 'aria-hidden': 'true', text: '→' }),
+              ]
+            ),
+            createEl(
+              'button',
+              {
+                type: 'button',
+                className: 'service-wa-direct js-service-wa-direct',
+                'aria-label': `Consultar por ${service.title} directo en WhatsApp`,
+                dataset: { waMessage: whatsappMsg },
+              },
+              [createEl('span', { text: 'WhatsApp directo' })]
+            ),
+          ]),
+        ]),
+      ]
+    );
+  });
+
+  grid.replaceChildren(...cards);
+  observeRevealElements(grid);
+
+  grid.addEventListener('click', (e) => {
+    const quoteBtn = e.target.closest('.js-service-quote');
+    if (quoteBtn) {
+      const serviceId = quoteBtn.dataset.serviceId;
+      if (serviceId) {
+        selectServiceInQuoteForm(serviceId);
+      }
+      return;
+    }
+
+    const directWaBtn = e.target.closest('.js-service-wa-direct');
+    if (directWaBtn) {
+      openWhatsAppWithMessage(directWaBtn.dataset.waMessage, directWaBtn);
+    }
   });
 }

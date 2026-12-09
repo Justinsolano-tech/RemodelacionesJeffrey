@@ -1,111 +1,155 @@
 import { BEFORE_AFTER_PAIRS } from '../data/projects.js';
+import { createEl, createSvgIcon } from '../utils/dom.js';
+import { observeRevealElements } from './navigation.js';
 
 /**
  * Renderiza e inicializa los comparadores interactivos de Antes y Después
- * compatibles con mouse, pantallas táctiles (Pointer Events) y teclado.
+ * con nodos DOM seguros, `srcset` adaptable, dimensiones intrínsecas y
+ * captura local de puntero (`setPointerCapture`) sin listeners permanentes en `window`.
  */
 export function initBeforeAfter() {
   const container = document.getElementById('ba-grid');
   if (!container) return;
 
-  container.innerHTML = BEFORE_AFTER_PAIRS.map(
-    (pair) => `
-      <article class="ba-card reveal">
-        <div class="ba-slider" data-ba-slider style="--pos: 50%;">
-          <div class="ba-after-layer">
-            <img
-              src="${pair.after.src}"
-              alt="${pair.after.alt}"
-              class="ba-img"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div class="ba-before-layer">
-            <img
-              src="${pair.before.src}"
-              alt="${pair.before.alt}"
-              class="ba-img"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-
-          <span class="ba-badge ba-badge-before">ANTES</span>
-          <span class="ba-badge ba-badge-after">DESPUÉS</span>
-
-          <div class="ba-divider" aria-hidden="true">
-            <div class="ba-handle">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M8 9l-4 3 4 3M16 9l4 3-4 3"/>
-              </svg>
-            </div>
-          </div>
-
-          <input
-            type="range"
-            min="2"
-            max="98"
-            value="50"
-            class="ba-range"
-            aria-label="Comparar antes y después: ${pair.areaLabel}"
-          />
-        </div>
-        <div class="ba-info">
-          <span class="ba-category">${pair.category}</span>
-          <h3 class="ba-card-title">${pair.areaLabel}</h3>
-          <p class="ba-card-desc">${pair.description}</p>
-        </div>
-      </article>
-    `
-  ).join('');
-
-  const sliders = container.querySelectorAll('[data-ba-slider]');
-  sliders.forEach((slider) => {
-    const range = slider.querySelector('.ba-range');
-    if (!range) return;
-
-    const updatePosition = (val) => {
-      const clamped = Math.min(98, Math.max(2, Number(val)));
-      slider.style.setProperty('--pos', `${clamped}%`);
-    };
-
-    range.addEventListener('input', (e) => {
-      updatePosition(e.target.value);
-    });
-
-    // Soporte fluido adicional de arrastre directo para todo tipo de punteros/touch
-    let isDragging = false;
-
-    const setFromClientX = (clientX) => {
-      const rect = slider.getBoundingClientRect();
-      if (!rect.width) return;
-      const pct = ((clientX - rect.left) / rect.width) * 100;
-      const clamped = Math.min(98, Math.max(2, pct));
-      range.value = String(Math.round(clamped));
-      updatePosition(clamped);
-    };
-
-    slider.addEventListener('pointerdown', (e) => {
-      isDragging = true;
-      setFromClientX(e.clientX);
-    });
-
-    window.addEventListener(
-      'pointermove',
-      (e) => {
-        if (!isDragging) return;
-        setFromClientX(e.clientX);
+  const cards = BEFORE_AFTER_PAIRS.map((pair) => {
+    const slider = createEl(
+      'div',
+      {
+        className: 'ba-slider',
+        dataset: { baSlider: '' },
+        styleProps: { '--pos': '50%' },
       },
-      { passive: true }
+      [
+        createEl('div', { className: 'ba-after-layer' }, [
+          createEl('img', {
+            src: pair.after.thumb,
+            srcset: pair.after.srcset,
+            sizes: '(min-width: 920px) 580px, 92vw',
+            width: pair.after.width,
+            height: pair.after.height,
+            alt: pair.after.alt,
+            className: 'ba-img',
+            loading: 'lazy',
+            decoding: 'async',
+          }),
+        ]),
+        createEl('div', { className: 'ba-before-layer' }, [
+          createEl('img', {
+            src: pair.before.thumb,
+            srcset: pair.before.srcset,
+            sizes: '(min-width: 920px) 580px, 92vw',
+            width: pair.before.width,
+            height: pair.before.height,
+            alt: pair.before.alt,
+            className: 'ba-img',
+            loading: 'lazy',
+            decoding: 'async',
+          }),
+        ]),
+        createEl('span', { className: 'ba-badge ba-badge-before', text: 'ANTES' }),
+        createEl('span', { className: 'ba-badge ba-badge-after', text: 'DESPUÉS' }),
+        createEl('div', { className: 'ba-divider', 'aria-hidden': 'true' }, [
+          createEl('div', { className: 'ba-handle' }, [
+            createSvgIcon(
+              {
+                viewBox: '0 0 24 24',
+                width: 20,
+                height: 20,
+                fill: 'none',
+                stroke: 'currentColor',
+                'stroke-width': 2,
+                'stroke-linecap': 'round',
+                'stroke-linejoin': 'round',
+              },
+              [{ d: 'M8 9l-4 3 4 3M16 9l4 3-4 3' }]
+            ),
+          ]),
+        ]),
+        createEl('input', {
+          type: 'range',
+          min: 2,
+          max: 98,
+          value: 50,
+          className: 'ba-range',
+          'aria-label': `Comparar antes y después: ${pair.areaLabel}`,
+        }),
+      ]
     );
 
-    window.addEventListener('pointerup', () => {
-      isDragging = false;
-    });
+    attachSliderEvents(slider);
 
-    window.addEventListener('pointercancel', () => {
-      isDragging = false;
-    });
+    return createEl('article', { className: 'ba-card reveal' }, [
+      slider,
+      createEl('div', { className: 'ba-info' }, [
+        createEl('span', { className: 'ba-category', text: pair.category }),
+        createEl('h3', { className: 'ba-card-title', text: pair.areaLabel }),
+        createEl('p', { className: 'ba-card-desc', text: pair.description }),
+      ]),
+    ]);
   });
+
+  container.replaceChildren(...cards);
+  observeRevealElements(container);
+}
+
+/**
+ * Conecta eventos de teclado/rango y arrastre táctil o de ratón usando Pointer Capture
+ * sobre el propio contenedor para evitar acumular listeners globales en `window`.
+ * @param {HTMLElement} slider
+ */
+function attachSliderEvents(slider) {
+  const range = slider.querySelector('.ba-range');
+  if (!range) return;
+
+  const updatePosition = (val) => {
+    const clamped = Math.min(98, Math.max(2, Number(val)));
+    slider.style.setProperty('--pos', `${clamped}%`);
+  };
+
+  range.addEventListener('input', (e) => {
+    updatePosition(e.target.value);
+  });
+
+  let activePointerId = null;
+
+  const setFromClientX = (clientX) => {
+    const rect = slider.getBoundingClientRect();
+    if (!rect.width) return;
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    const clamped = Math.min(98, Math.max(2, pct));
+    range.value = String(Math.round(clamped));
+    updatePosition(clamped);
+  };
+
+  slider.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    activePointerId = e.pointerId;
+    if (typeof slider.setPointerCapture === 'function') {
+      try {
+        slider.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignorar si el puntero ya no está activo
+      }
+    }
+    setFromClientX(e.clientX);
+  });
+
+  slider.addEventListener('pointermove', (e) => {
+    if (activePointerId !== e.pointerId) return;
+    setFromClientX(e.clientX);
+  });
+
+  const endPointer = (e) => {
+    if (activePointerId !== e.pointerId) return;
+    if (
+      typeof slider.hasPointerCapture === 'function' &&
+      slider.hasPointerCapture(e.pointerId)
+    ) {
+      slider.releasePointerCapture(e.pointerId);
+    }
+    activePointerId = null;
+  };
+
+  slider.addEventListener('pointerup', endPointer);
+  slider.addEventListener('pointercancel', endPointer);
 }

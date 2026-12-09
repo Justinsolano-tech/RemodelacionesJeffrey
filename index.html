@@ -139,6 +139,13 @@
 </head>
 
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+      <path
+        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+    </symbol>
+  </svg>
+
   <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
   <!-- ==================== A. HEADER ==================== -->
@@ -154,18 +161,17 @@
 
       <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
         <ul class="nav-list">
-          <li><a href="#inicio" class="nav-link is-active">Inicio</a></li>
+          <li><a href="#inicio" class="nav-link is-active" aria-current="location">Inicio</a></li>
           <li><a href="#servicios" class="nav-link">Servicios</a></li>
-          <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
           <li><a href="#antes-despues" class="nav-link">Antes y después</a></li>
+          <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
           <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
           <li><a href="#contacto" class="nav-link">Contacto</a></li>
         </ul>
         <div class="nav-mobile-cta">
           <a href="#contacto" class="btn btn-gold btn-full js-whatsapp-cta" data-wa-context="Menu Móvil">
             <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+              <use href="#icon-whatsapp" />
             </svg>
             <span>Cotizar por WhatsApp</span>
           </a>
@@ -175,8 +181,7 @@
       <div class="header-actions">
         <a href="#contacto" class="btn btn-outline-gold header-cta js-whatsapp-cta" data-wa-context="Encabezado">
           <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+            <use href="#icon-whatsapp" />
           </svg>
           <span>Cotizar</span>
         </a>
@@ -196,6 +201,7 @@
     <section class="hero-section" id="inicio" aria-labelledby="hero-title">
       <div class="hero-media" aria-hidden="true">
         <img src="/images/Trabajos/IMG-20261126-WA0123.jpg"
+          width="1196" height="897"
           alt="Trabajo real de remodelación interior y cielorraso machihembrado por Remodelaciones Jeffrey"
           class="hero-bg-img" id="hero-bg-img" fetchpriority="high" />
         <div class="hero-overlay"></div>
@@ -228,8 +234,7 @@
             </a>
             <a href="#contacto" class="btn btn-glass js-whatsapp-cta" data-wa-context="Portada Principal">
               <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+                <use href="#icon-whatsapp" />
               </svg>
               <span>Solicitar cotización por WhatsApp</span>
             </a>
@@ -243,26 +248,34 @@
             <span class="showcase-location">Solo GAM</span>
           </div>
           <div class="hero-thumbs" id="hero-thumbs" role="group" aria-label="Seleccionar fotografía de portada">
-            <button type="button" class="hero-thumb is-active" data-hero-src="/images/Trabajos/IMG-20261126-WA0123.jpg"
+            <button type="button" class="hero-thumb is-active" aria-pressed="true"
+              data-hero-src="/images/Trabajos/IMG-20261126-WA0123.jpg" data-hero-width="1196" data-hero-height="897"
               data-hero-caption="Cielorraso acabado madera" aria-label="Ver fotografía: Cielorraso acabado madera">
-              <img src="/images/optimized/thumbs/IMG-20261126-WA0123.jpg" alt="Miniatura de cielorraso madera" />
+              <img src="/images/optimized/thumbs/IMG-20261126-WA0123.jpg" width="680" height="510"
+                alt="Miniatura de cielorraso madera" />
             </button>
-            <button type="button" class="hero-thumb" data-hero-src="/images/Trabajos/IMG-20261126-WA0114.jpg"
+            <button type="button" class="hero-thumb" aria-pressed="false"
+              data-hero-src="/images/Trabajos/IMG-20261126-WA0114.jpg" data-hero-width="1196" data-hero-height="897"
               data-hero-caption="Instalación nivelada de pisos"
               aria-label="Ver fotografía: Instalación nivelada de pisos">
-              <img src="/images/optimized/thumbs/IMG-20261126-WA0114.jpg" alt="Miniatura de instalación de piso" />
+              <img src="/images/optimized/thumbs/IMG-20261126-WA0114.jpg" width="680" height="510"
+                alt="Miniatura de instalación de piso" />
             </button>
-            <button type="button" class="hero-thumb" data-hero-src="/images/Trabajos/IMG-20261126-WA0073.jpg"
+            <button type="button" class="hero-thumb" aria-pressed="false"
+              data-hero-src="/images/Trabajos/IMG-20261126-WA0073.jpg" data-hero-width="1196" data-hero-height="896"
               data-hero-caption="Renovación de pintura exterior"
               aria-label="Ver fotografía: Renovación de pintura exterior">
-              <img src="/images/optimized/thumbs/IMG-20261126-WA0073.jpg" alt="Miniatura de fachada pintada" />
+              <img src="/images/optimized/thumbs/IMG-20261126-WA0073.jpg" width="680" height="509"
+                alt="Miniatura de fachada pintada" />
             </button>
-            <button type="button" class="hero-thumb" data-hero-src="/images/Trabajos/IMG-20261126-WA0060.jpg"
+            <button type="button" class="hero-thumb" aria-pressed="false"
+              data-hero-src="/images/Trabajos/IMG-20261126-WA0060.jpg" data-hero-width="1280" data-hero-height="960"
               data-hero-caption="Cubiertas y ampliaciones" aria-label="Ver fotografía: Cubiertas y ampliaciones">
-              <img src="/images/optimized/thumbs/IMG-20261126-WA0060.jpg" alt="Miniatura de cubierta nueva" />
+              <img src="/images/optimized/thumbs/IMG-20261126-WA0060.jpg" width="680" height="510"
+                alt="Miniatura de cubierta nueva" />
             </button>
           </div>
-          <p class="hero-caption" id="hero-caption">Cielorraso acabado madera</p>
+          <p class="hero-caption" id="hero-caption" aria-live="polite">Cielorraso acabado madera</p>
         </aside>
       </div>
 
@@ -352,8 +365,8 @@
 
         <!-- Filtros por categoría -->
         <div class="gallery-toolbar reveal">
-          <div class="gallery-filters" id="gallery-filters" role="tablist" aria-label="Filtrar proyectos por categoría">
-            <!-- Botones generados dinámicamente -->
+          <div class="gallery-filters" id="gallery-filters" role="group" aria-label="Filtrar proyectos por categoría">
+            <!-- Botones generados dinámicamente con aria-pressed -->
           </div>
           <p class="gallery-counter" id="gallery-counter" aria-live="polite"></p>
         </div>
@@ -391,13 +404,18 @@
         <div class="about-layout">
           <div class="about-visuals reveal">
             <figure class="about-img-primary">
-              <img src="/images/Trabajos/IMG-20261126-WA0132.jpg"
+              <img src="/images/optimized/thumbs/IMG-20261126-WA0132.jpg"
+                srcset="/images/optimized/thumbs/IMG-20261126-WA0132.jpg 510w, /images/Trabajos/IMG-20261126-WA0132.jpg 897w"
+                sizes="(min-width: 980px) 440px, 75vw" width="510" height="680"
                 alt="Detalle de enchape cerámico en pared y acabado interior realizado por Remodelaciones Jeffrey"
-                loading="lazy" />
+                loading="lazy" decoding="async" />
             </figure>
             <figure class="about-img-secondary">
-              <img src="/images/Trabajos/IMG-20261126-WA0112.jpg"
-                alt="Proceso de nivelación milimétrica en instalación de piso cerámico" loading="lazy" />
+              <img src="/images/optimized/thumbs/IMG-20261126-WA0112.jpg"
+                srcset="/images/optimized/thumbs/IMG-20261126-WA0112.jpg 510w, /images/Trabajos/IMG-20261126-WA0112.jpg 897w"
+                sizes="(min-width: 980px) 340px, 58vw" width="510" height="680"
+                alt="Proceso de nivelación milimétrica en instalación de piso cerámico"
+                loading="lazy" decoding="async" />
               <figcaption class="about-badge">
                 <span class="about-badge-title">Compromiso en obra</span>
                 <span class="about-badge-sub">Cuidado en cada etapa del proceso</span>
@@ -486,8 +504,7 @@
               </p>
               <a href="#contacto" class="btn btn-gold btn-full js-whatsapp-cta" data-wa-context="Sección de Contacto">
                 <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+                  <use href="#icon-whatsapp" />
                 </svg>
                 <span>Iniciar conversación en WhatsApp</span>
               </a>
@@ -511,33 +528,34 @@
               Al enviar, se abrirá WhatsApp con su mensaje estructurado listo para enviar directamente a Remodelaciones
               Jeffrey.
             </p>
+            <p id="quote-service-feedback" class="form-service-feedback" role="status" aria-live="polite" hidden></p>
 
             <form id="quote-form" class="quote-form" novalidate>
               <div class="form-group">
                 <label for="client-name">Su nombre <span aria-hidden="true">*</span></label>
-                <input type="text" id="client-name" name="name" placeholder="Ej. Andrés" required
-                  autocomplete="given-name" />
+                <input type="text" id="client-name" name="name" placeholder="Ej. Andrés" minlength="2" maxlength="80"
+                  required autocomplete="given-name" aria-describedby="error-name" />
                 <span class="field-error" id="error-name" role="alert"></span>
               </div>
 
               <div class="form-row">
                 <div class="form-group">
                   <label for="client-phone">Número de teléfono <span aria-hidden="true">*</span></label>
-                  <input type="tel" id="client-phone" name="phone" placeholder="Ej. 8888-8888" required
-                    autocomplete="tel" />
+                  <input type="tel" id="client-phone" name="phone" placeholder="Ej. 8888-8888" minlength="8"
+                    maxlength="25" required autocomplete="tel" aria-describedby="error-phone" />
                   <span class="field-error" id="error-phone" role="alert"></span>
                 </div>
 
                 <div class="form-group">
                   <label for="work-type">Tipo de trabajo <span aria-hidden="true">*</span></label>
-                  <select id="work-type" name="workType" required>
+                  <select id="work-type" name="workType" required aria-describedby="error-workType">
                     <option value="" disabled selected>Seleccione un servicio</option>
-                    <option value="Remodelaciones generales">Remodelaciones generales</option>
-                    <option value="Pintura">Pintura</option>
-                    <option value="Instalación o renovación de pisos">Instalación o renovación de pisos</option>
-                    <option value="Remodelación de baño">Remodelación de baño</option>
-                    <option value="Remodelación de cocina">Remodelación de cocina</option>
-                    <option value="Varios servicios combinados">Varios servicios combinados</option>
+                    <option value="Remodelaciones generales" data-service-id="remodelaciones">Remodelaciones generales</option>
+                    <option value="Pintura" data-service-id="pintura">Pintura</option>
+                    <option value="Instalación o renovación de pisos" data-service-id="pisos">Instalación o renovación de pisos</option>
+                    <option value="Remodelación de baño" data-service-id="banos">Remodelación de baño</option>
+                    <option value="Remodelación de cocina" data-service-id="cocinas">Remodelación de cocina</option>
+                    <option value="Varios servicios combinados" data-service-id="combinados">Varios servicios combinados</option>
                   </select>
                   <span class="field-error" id="error-workType" role="alert"></span>
                 </div>
@@ -545,16 +563,15 @@
 
               <div class="form-group">
                 <label for="project-desc">Descripción del proyecto <span aria-hidden="true">*</span></label>
-                <textarea id="project-desc" name="description" rows="4"
+                <textarea id="project-desc" name="description" rows="4" minlength="8" maxlength="700"
                   placeholder="Cuéntenos brevemente qué desea realizar, su ubicación dentro de la GAM (San José, Alajuela, Heredia o Cartago) y cualquier detalle relevante..."
-                  required></textarea>
+                  required aria-describedby="error-description"></textarea>
                 <span class="field-error" id="error-description" role="alert"></span>
               </div>
 
               <button type="submit" class="btn btn-gold btn-full form-submit-btn">
                 <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+                  <use href="#icon-whatsapp" />
                 </svg>
                 <span>Preparar mensaje y abrir WhatsApp</span>
               </button>
@@ -612,8 +629,8 @@
           <ul class="footer-links">
             <li><a href="#inicio">Inicio</a></li>
             <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#proyectos">Proyectos</a></li>
             <li><a href="#antes-despues">Antes y después</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
             <li><a href="#nosotros">Nosotros</a></li>
             <li><a href="#contacto">Contacto</a></li>
           </ul>
@@ -624,8 +641,7 @@
           <p class="footer-cta-note">Solicite información o cotización para su próximo proyecto.</p>
           <a href="#contacto" class="btn btn-outline-gold js-whatsapp-cta" data-wa-context="Pie de página">
             <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+              <use href="#icon-whatsapp" />
             </svg>
             <span>Escribir por WhatsApp</span>
           </a>
@@ -643,8 +659,7 @@
   <a href="#contacto" class="whatsapp-fab js-whatsapp-cta" data-wa-context="Botón flotante"
     aria-label="Solicitar cotización por WhatsApp">
     <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+      <use href="#icon-whatsapp" />
     </svg>
     <span class="whatsapp-fab-label">Cotizar</span>
   </a>
@@ -695,23 +710,24 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL DE AVISO WHATSAPP PENDIENTE ==================== -->
+  <!-- ==================== MODAL DE RESPALDO WHATSAPP ==================== -->
   <div class="wa-modal" id="wa-modal" role="dialog" aria-modal="true" aria-hidden="true"
     aria-labelledby="wa-modal-title">
     <div class="wa-modal-backdrop" id="wa-modal-backdrop"></div>
     <div class="wa-modal-card">
       <div class="wa-modal-header">
-        <span class="eyebrow-small">Configuración de WhatsApp</span>
+        <span class="eyebrow-small">Contacto por WhatsApp</span>
         <button type="button" class="wa-modal-close" id="wa-modal-close" aria-label="Cerrar aviso">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
             <path d="M18 6L6 18M6 6l12 12" />
           </svg>
         </button>
       </div>
-      <h3 id="wa-modal-title" class="wa-modal-title">Número telefónico pendiente de configurar</h3>
+      <h3 id="wa-modal-title" class="wa-modal-title">Mensaje preparado para su consulta</h3>
       <p class="wa-modal-desc">
-        Su mensaje para <strong>Remodelaciones Jeffrey</strong> ya está listo, pero el número oficial de WhatsApp aún
-        está configurado como pendiente en <code>src/data/config.js</code> (<code>WHATSAPP_NUMBER</code>).
+        Su mensaje para <strong>Remodelaciones Jeffrey</strong> está listo. El enlace directo de WhatsApp se encuentra
+        temporalmente en mantenimiento; puede copiar el texto preparado a continuación.
       </p>
       <div class="wa-modal-preview-label">Mensaje preparado:</div>
       <pre class="wa-modal-preview" id="wa-modal-preview"></pre>

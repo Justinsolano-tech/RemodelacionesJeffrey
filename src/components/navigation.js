@@ -1,7 +1,46 @@
+import { trapTabFocus } from '../utils/dom.js';
+
 /**
- * Controla el encabezado sticky, el menú hamburguesa móvil, el resaltado de
- * sección activa, el selector de imágenes reales en la portada y las animaciones
- * suaves de aparición al hacer scroll.
+ * Instancia única (singleton) de IntersectionObserver para elementos `.reveal`.
+ * Permite registrar tanto elementos estáticos iniciales como nodos creados
+ * dinámicamente por componentes sin duplicar observers.
+ */
+let revealObserver = null;
+
+/**
+ * Registra elementos `.reveal` pendientes de observar dentro de `root`.
+ * @param {ParentNode} [root=document]
+ */
+export function observeRevealElements(root = document) {
+  const revealEls = root.querySelectorAll('.reveal:not(.is-visible)');
+  if (!revealEls.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+  }
+
+  revealEls.forEach((el) => revealObserver.observe(el));
+}
+
+/**
+ * Controla el encabezado sticky, el menú hamburguesa móvil accesible (teclado,
+ * Escape y devolución de foco), el resaltado de sección activa y el selector
+ * interactivo de fotografías reales en la portada.
  */
 export function initNavigationAndUI() {
   const header = document.getElementById('site-header');
@@ -28,25 +67,34 @@ export function initNavigationAndUI() {
   handleScroll();
 
   // Menú móvil hamburguesa
-  function closeMobileMenu() {
-    if (!menuToggle || !mainNav) return;
+  function closeMobileMenu({ restoreFocus = false } = {}) {
+    if (!menuToggle || !mainNav || !mainNav.classList.contains('is-open')) return;
     menuToggle.classList.remove('is-open');
     mainNav.classList.remove('is-open');
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Abrir menú de navegación');
     document.body.classList.remove('is-locked');
+    if (restoreFocus) {
+      menuToggle.focus();
+    }
   }
 
   function toggleMobileMenu() {
     if (!menuToggle || !mainNav) return;
-    const isOpen = mainNav.classList.toggle('is-open');
-    menuToggle.classList.toggle('is-open', isOpen);
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.setAttribute(
-      'aria-label',
-      isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'
-    );
-    document.body.classList.toggle('is-locked', isOpen);
+    const willOpen = !mainNav.classList.contains('is-open');
+    if (!willOpen) {
+      closeMobileMenu({ restoreFocus: true });
+      return;
+    }
+
+    mainNav.classList.add('is-open');
+    menuToggle.classList.add('is-open');
+    menuToggle.setAttribute('aria-expanded', 'true');
+    menuToggle.setAttribute('aria-label', 'Cerrar menú de navegación');
+    document.body.classList.add('is-locked');
+
+    const firstLink = mainNav.querySelector('.nav-link');
+    firstLink?.focus();
   }
 
   menuToggle?.addEventListener('click', toggleMobileMenu);
@@ -55,6 +103,19 @@ export function initNavigationAndUI() {
     link.addEventListener('click', () => {
       closeMobileMenu();
     });
+  });
+
+  // Cerrar menú con Escape y mantener el foco dentro del encabezado móvil abierto
+  document.addEventListener('keydown', (e) => {
+    if (!mainNav?.classList.contains('is-open')) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeMobileMenu({ restoreFocus: true });
+      return;
+    }
+    if (header) {
+      trapTabFocus(e, header);
+    }
   });
 
   // Cerrar menú al hacer clic fuera o cambiar a pantalla grande
@@ -83,10 +144,13 @@ export function initNavigationAndUI() {
           if (!entry.isIntersecting) return;
           const id = entry.target.getAttribute('id');
           navLinks.forEach((link) => {
-            link.classList.toggle(
-              'is-active',
-              link.getAttribute('href') === `#${id}`
-            );
+            const isMatch = link.getAttribute('href') === `#${id}`;
+            link.classList.toggle('is-active', isMatch);
+            if (isMatch) {
+              link.setAttribute('aria-current', 'location');
+            } else {
+              link.removeAttribute('aria-current');
+            }
           });
         });
       },
@@ -107,47 +171,28 @@ export function initNavigationAndUI() {
 
     const nextSrc = thumb.dataset.heroSrc;
     const nextCaption = thumb.dataset.heroCaption || '';
+    const nextW = thumb.dataset.heroWidth;
+    const nextH = thumb.dataset.heroHeight;
     if (!nextSrc) return;
 
-    heroThumbsContainer
-      .querySelectorAll('.hero-thumb')
-      .forEach((el) => el.classList.remove('is-active'));
+    heroThumbsContainer.querySelectorAll('.hero-thumb').forEach((el) => {
+      el.classList.remove('is-active');
+      el.setAttribute('aria-pressed', 'false');
+    });
     thumb.classList.add('is-active');
+    thumb.setAttribute('aria-pressed', 'true');
 
     heroBg.classList.add('is-fading');
     const preload = new Image();
     preload.onload = () => {
       heroBg.src = nextSrc;
+      if (nextW && nextH) {
+        heroBg.setAttribute('width', nextW);
+        heroBg.setAttribute('height', nextH);
+      }
       if (heroCaption) heroCaption.textContent = nextCaption;
       heroBg.classList.remove('is-fading');
     };
     preload.src = nextSrc;
   });
-
-  // Animaciones suaves de entrada (.reveal)
-  initRevealAnimations();
-}
-
-export function initRevealAnimations() {
-  const revealEls = document.querySelectorAll('.reveal:not(.is-visible)');
-  if (!revealEls.length) return;
-
-  if (!('IntersectionObserver' in window)) {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-  );
-
-  revealEls.forEach((el) => observer.observe(el));
 }

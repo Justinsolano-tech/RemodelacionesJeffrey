@@ -1,30 +1,30 @@
-import { SITE_CONFIG } from './config.js';
+import {
+  CATEGORY_DEFINITIONS,
+  SITE_CONFIG,
+  resolveImageAsset,
+} from './config.js';
 
 const ORIG = SITE_CONFIG.paths.originals;
 const THUMB = SITE_CONFIG.paths.thumbnails;
 
-const imgPath = (file) => ({
-  file,
-  src: `${ORIG}/${file}`,
-  thumb: `${THUMB}/${file}`,
-});
+const imgPath = (file) => resolveImageAsset(file);
 
 /**
  * Categorías de filtrado de la galería.
  * Nota de transparencia: Se muestran las categorías reales presentes en el archivo fotográfico
- * (Remodelaciones generales, Pintura, Pisos, Enchapes y revestimientos, Antes / Proceso, Videos).
+ * (Remodelaciones generales, Pintura, Pisos, Resultados, Antes y proceso).
  * Cuando se agreguen fotografías específicas de baños o cocinas, basta con asignarles
  * category: 'banos' o 'cocinas' y se activarán automáticamente.
  */
 export const GALLERY_CATEGORIES = [
   { id: 'todos', label: 'Todos los trabajos' },
-  { id: 'remodelaciones', label: 'Remodelaciones generales' },
-  { id: 'pintura', label: 'Pintura' },
-  { id: 'pisos', label: 'Pisos' },
+  { id: CATEGORY_DEFINITIONS.remodelaciones.id, label: CATEGORY_DEFINITIONS.remodelaciones.label },
+  { id: CATEGORY_DEFINITIONS.pintura.id, label: CATEGORY_DEFINITIONS.pintura.label },
+  { id: CATEGORY_DEFINITIONS.pisos.id, label: CATEGORY_DEFINITIONS.pisos.label },
   { id: 'despues', label: 'Resultados (Después)' },
   { id: 'antes', label: 'Antes y proceso' },
-  { id: 'banos', label: 'Baños', hideIfEmpty: true },
-  { id: 'cocinas', label: 'Cocinas', hideIfEmpty: true },
+  { id: CATEGORY_DEFINITIONS.banos.id, label: CATEGORY_DEFINITIONS.banos.label, hideIfEmpty: true },
+  { id: CATEGORY_DEFINITIONS.cocinas.id, label: CATEGORY_DEFINITIONS.cocinas.label, hideIfEmpty: true },
 ];
 
 /**
@@ -35,7 +35,7 @@ export const GALLERY_CATEGORIES = [
 export const BEFORE_AFTER_PAIRS = [
   {
     id: 'ba-fachada-principal',
-    category: 'Pintura',
+    categoryId: 'pintura',
     areaLabel: 'Renovación y pintura de fachada residencial',
     description:
       'Reparación de humedad y resane completo de paredes exteriores con cambio integral de color y acabado uniforme.',
@@ -50,7 +50,7 @@ export const BEFORE_AFTER_PAIRS = [
   },
   {
     id: 'ba-corredor-lateral',
-    category: 'Pintura',
+    categoryId: 'pintura',
     areaLabel: 'Restauración de muro lateral en cochera',
     description:
       'Tratamiento de filtraciones en parte baja del muro, empastado de grietas y aplicación de pintura de alta cobertura.',
@@ -65,7 +65,7 @@ export const BEFORE_AFTER_PAIRS = [
   },
   {
     id: 'ba-cerramiento-frontal',
-    category: 'Pintura',
+    categoryId: 'pintura',
     areaLabel: 'Renovación de tapia y reja frontal',
     description:
       'Acondicionamiento de murete perimetral, columnas y pintura de acabado exterior en acceso vehicular y peatonal.',
@@ -80,7 +80,7 @@ export const BEFORE_AFTER_PAIRS = [
   },
   {
     id: 'ba-fachada-celosia',
-    category: 'Pintura',
+    categoryId: 'pintura',
     areaLabel: 'Empastado y pintura exterior con celosía decorativa',
     description:
       'Preparación completa de muros exteriores, sellado de juntas y aplicación de acabado bicolor con realce de celosía.',
@@ -95,7 +95,7 @@ export const BEFORE_AFTER_PAIRS = [
   },
   {
     id: 'ba-cielorraso-machihembrado',
-    category: 'Remodelaciones generales',
+    categoryId: 'remodelaciones',
     areaLabel: 'Estructura e instalación de cielorraso tipo madera',
     description:
       'Montaje de perfilería metálica galvanizada bajo cubierta y revestimiento en tablilla machihembrada tono madera.',
@@ -110,7 +110,7 @@ export const BEFORE_AFTER_PAIRS = [
   },
   {
     id: 'ba-contrapiso-patio',
-    category: 'Pisos',
+    categoryId: 'pisos',
     areaLabel: 'Conformación y colado de piso de concreto',
     description:
       'Nivelación de terreno en patio lateral, colocación de malla electrosoldada y vaciado de losa de concreto con acabado antideslizante.',
@@ -125,7 +125,7 @@ export const BEFORE_AFTER_PAIRS = [
   },
   {
     id: 'ba-enchape-muro',
-    category: 'Remodelaciones generales',
+    categoryId: 'remodelaciones',
     areaLabel: 'Revestimiento fachaleta y pintura de muro interior',
     description:
       'Alineación con regla guía, colocación de enchape decorativo tipo piedra y pintura superior en acabado mate.',
@@ -140,7 +140,7 @@ export const BEFORE_AFTER_PAIRS = [
   },
   {
     id: 'ba-cubierta-patio',
-    category: 'Remodelaciones generales',
+    categoryId: 'remodelaciones',
     areaLabel: 'Techado estructural con iluminación natural',
     description:
       'Fabricación de estructura metálica elevada e instalación de cubierta con láminas translúcidas para paso de luz cenital.',
@@ -153,7 +153,10 @@ export const BEFORE_AFTER_PAIRS = [
       alt: 'Cubierta instalada vista desde el interior con paneles de iluminación natural',
     },
   },
-];
+].map((pair) => ({
+  ...pair,
+  category: CATEGORY_DEFINITIONS[pair.categoryId]?.label || 'Remodelaciones generales',
+}));
 
 /**
  * CATÁLOGO DE FOTOGRAFÍAS REALES (CURADO Y SIN DUPLICADOS VISUALES)
