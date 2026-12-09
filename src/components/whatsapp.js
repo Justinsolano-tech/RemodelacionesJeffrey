@@ -1,23 +1,36 @@
-import { SITE_CONFIG, buildWhatsAppLink, getWorkTypeOptions } from '../data/config.js';
-import { createEl, setBackgroundInert, trapTabFocus } from '../utils/dom.js';
+import {
+  SITE_CONFIG,
+  buildContextualWhatsAppMessage,
+  buildWhatsAppLink,
+  getWorkTypeOptions,
+} from '../data/config.js';
+import { createEl, sanitizePlainText } from '../utils/dom.js';
+import { createModalController } from '../utils/modal.js';
 
 /**
  * Módulo de contacto por WhatsApp y formulario de cotización.
- * Sin estado mutable reasignado en tiempo de inicialización: todas las funciones
- * públicas resuelven los elementos del DOM bajo demanda de forma predecible.
+ * Gestiona enlaces `.js-whatsapp-cta`, el `<dialog>` de respaldo si el número
+ * estuviera en mantenimiento y el formulario validado con sanitización de texto.
  */
 
 let currentPreparedMessage = SITE_CONFIG.defaultWhatsAppMessage;
-let lastModalTrigger = null;
+let waModalController = null;
 
-function openPendingModal(message, triggerEl = document.activeElement) {
+function getWaModalController() {
+  if (waModalController) return waModalController;
   const modal = document.getElementById('wa-modal');
   const closeBtn = document.getElementById('wa-modal-close');
+  waModalController = createModalController(modal, {
+    initialFocus: closeBtn,
+  });
+  return waModalController;
+}
+
+function openPendingModal(message, triggerEl = document.activeElement) {
   const copyBtn = document.getElementById('wa-copy-btn');
   const previewEl = document.getElementById('wa-modal-preview');
 
   currentPreparedMessage = message;
-  lastModalTrigger = triggerEl instanceof HTMLElement ? triggerEl : null;
 
   if (previewEl) {
     previewEl.textContent = message;
@@ -25,28 +38,12 @@ function openPendingModal(message, triggerEl = document.activeElement) {
   if (copyBtn) {
     copyBtn.textContent = 'Copiar mensaje';
   }
-  if (modal) {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('is-locked');
-    setBackgroundInert(modal, true);
-    closeBtn?.focus();
-  }
+
+  getWaModalController().open(triggerEl);
 }
 
 function closePendingModal() {
-  const modal = document.getElementById('wa-modal');
-  if (!modal || !modal.classList.contains('is-open')) return;
-
-  modal.classList.remove('is-open');
-  modal.setAttribute('aria-hidden', 'true');
-  document.body.classList.remove('is-locked');
-  setBackgroundInert(modal, false);
-
-  if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
-    lastModalTrigger.focus();
-  }
-  lastModalTrigger = null;
+  getWaModalController().close({ restoreFocus: true });
 }
 
 /**
@@ -65,9 +62,34 @@ export function openWhatsAppWithMessage(customMessage, triggerEl = null) {
 }
 
 /**
+ * Enfoca un campo tras finalizar un desplazamiento suave, usando `scrollend`
+ * cuando está disponible y un respaldo por temporizador.
+ * @param {HTMLElement | null} targetInput
+ */
+function focusAfterSmoothScroll(targetInput) {
+  if (!targetInput) return;
+
+  let focused = false;
+  const applyFocus = () => {
+    if (focused) return;
+    focused = true;
+    window.removeEventListener('scrollend', applyFocus);
+    targetInput.focus({ preventScroll: true });
+  };
+
+  if ('onscrollend' in window) {
+    window.addEventListener('scrollend', applyFocus, { once: true });
+    window.setTimeout(applyFocus, 850);
+  } else {
+    window.setTimeout(applyFocus, 500);
+  }
+}
+
+/**
  * Preselecciona un servicio en el formulario de cotización mediante su ID estable,
  * desplaza suavemente hacia la sección de contacto, muestra confirmación visual
- * accesible y enfoca el siguiente campo editable para que el usuario complete su solicitud.
+ * accesible con opción de continuar en el formulario o ir directo a WhatsApp,
+ * y enfoca el siguiente campo editable.
  *
  * @param {string} serviceId
  */
@@ -88,7 +110,25 @@ export function selectServiceInQuoteForm(serviceId) {
     select.dispatchEvent(new Event('change', { bubbles: true }));
 
     if (feedback) {
-      feedback.textContent = `Servicio seleccionado: ${option.textContent}. Complete sus datos para enviar la cotización.`;
+      const quickMsg = `Hola, encontré Remodelaciones Jeffrey en su página web y me gustaría cotizar un servicio de: ${option.textContent}.`;
+      const quickBtn = createEl(
+        'button',
+        {
+          type: 'button',
+          className: 'feedback-quick-wa',
+        },
+        ['O consultar ya por WhatsApp →']
+      );
+      quickBtn.addEventListener('click', () => {
+        openWhatsAppWithMessage(quickMsg, quickBtn);
+      });
+
+      feedback.replaceChildren(
+        createEl('span', {
+          text: `Servicio seleccionado: ${option.textContent}. Complete sus datos abajo para preparar su cotización detallada. `,
+        }),
+        quickBtn
+      );
       feedback.hidden = false;
     }
   }
@@ -99,25 +139,36 @@ export function selectServiceInQuoteForm(serviceId) {
   const descInput = document.getElementById('project-desc');
   const targetInput = nameInput && !nameInput.value.trim() ? nameInput : descInput || select;
 
-  window.setTimeout(() => {
-    targetInput?.focus({ preventScroll: true });
-  }, 350);
+  focusAfterSmoothScroll(targetInput);
+}
+
+/**
+ * Resuelve el mensaje correspondiente a un CTA de WhatsApp combinando
+ * `data-wa-message` explícito o `data-wa-context`.
+ * @param {HTMLElement} cta
+ */
+function resolveCtaMessage(cta) {
+  if (cta.dataset.waMessage) {
+    return cta.dataset.waMessage;
+  }
+  return buildContextualWhatsAppMessage(cta.dataset.waContext);
 }
 
 /**
  * Inicializa enlaces estáticos `.js-whatsapp-cta`, el diálogo de respaldo y el formulario.
  */
 export function initWhatsAppSystem() {
-  const modal = document.getElementById('wa-modal');
-  const backdrop = document.getElementById('wa-modal-backdrop');
   const closeBtn = document.getElementById('wa-modal-close');
   const okBtn = document.getElementById('wa-modal-ok');
   const copyBtn = document.getElementById('wa-copy-btn');
 
+  // Inicializar controlador del <dialog>
+  getWaModalController();
+
   // Sincronizar enlaces directos de WhatsApp
   const ctas = document.querySelectorAll('.js-whatsapp-cta');
   ctas.forEach((cta) => {
-    const customMsg = cta.dataset.waMessage || SITE_CONFIG.defaultWhatsAppMessage;
+    const customMsg = resolveCtaMessage(cta);
     const { url, isConfigured } = buildWhatsAppLink(customMsg);
     if (isConfigured && url) {
       cta.setAttribute('href', url);
@@ -135,7 +186,7 @@ export function initWhatsAppSystem() {
     const btn = e.target.closest('.js-whatsapp-cta');
     if (!btn) return;
 
-    const customMsg = btn.dataset.waMessage || SITE_CONFIG.defaultWhatsAppMessage;
+    const customMsg = resolveCtaMessage(btn);
     const { url, isConfigured, message } = buildWhatsAppLink(customMsg);
 
     if (!isConfigured || !url) {
@@ -146,7 +197,6 @@ export function initWhatsAppSystem() {
 
   closeBtn?.addEventListener('click', closePendingModal);
   okBtn?.addEventListener('click', closePendingModal);
-  backdrop?.addEventListener('click', closePendingModal);
 
   copyBtn?.addEventListener('click', async () => {
     try {
@@ -157,21 +207,23 @@ export function initWhatsAppSystem() {
     }
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (!modal?.classList.contains('is-open')) return;
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      closePendingModal();
-      return;
-    }
-    trapTabFocus(e, modal);
-  });
-
   initQuoteForm();
 }
 
-function populateWorkTypeSelect(selectEl) {
+function ensureWorkTypeOptions(selectEl) {
   if (!selectEl) return;
+
+  const expected = getWorkTypeOptions();
+  const existingOptions = Array.from(selectEl.querySelectorAll('option[data-service-id]'));
+
+  const matchesPrerendered =
+    existingOptions.length === expected.length &&
+    existingOptions.every(
+      (opt, idx) =>
+        opt.dataset.serviceId === expected[idx].id && opt.value === expected[idx].label
+    );
+
+  if (matchesPrerendered) return;
 
   const placeholder = createEl('option', {
     value: '',
@@ -180,7 +232,7 @@ function populateWorkTypeSelect(selectEl) {
     text: 'Seleccione un servicio',
   });
 
-  const optionNodes = getWorkTypeOptions().map((opt) =>
+  const optionNodes = expected.map((opt) =>
     createEl('option', {
       value: opt.label,
       text: opt.label,
@@ -204,7 +256,7 @@ function initQuoteForm() {
     description: form.querySelector('#project-desc'),
   };
 
-  populateWorkTypeSelect(fields.workType);
+  ensureWorkTypeOptions(fields.workType);
 
   const validWorkLabels = new Set(getWorkTypeOptions().map((o) => o.label));
 
@@ -237,11 +289,11 @@ function initQuoteForm() {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    const nameVal = fields.name?.value.trim() || '';
-    const phoneVal = fields.phone?.value.trim() || '';
+    const nameVal = sanitizePlainText(fields.name?.value || '');
+    const phoneVal = sanitizePlainText(fields.phone?.value || '');
     const phoneDigits = phoneVal.replace(/[^\d]/g, '');
-    const workVal = fields.workType?.value.trim() || '';
-    const descVal = fields.description?.value.trim() || '';
+    const workVal = sanitizePlainText(fields.workType?.value || '');
+    const descVal = sanitizePlainText(fields.description?.value || '', { multiline: true });
 
     let firstInvalidKey = null;
     const markInvalid = (key, message) => {

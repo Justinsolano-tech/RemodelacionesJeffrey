@@ -162,6 +162,10 @@
   transform: translateY(-6.5px) rotate(-45deg);
 }
 
+.nav-backdrop {
+  display: none;
+}
+
 @media (max-width: 1024px) {
   .header-cta {
     display: none;
@@ -169,12 +173,32 @@
 
   .menu-toggle {
     display: flex;
+    position: relative;
+    z-index: 2;
+  }
+
+  .nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background-color: rgba(9, 9, 11, 0.68);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.32s ease, visibility 0.32s ease;
+  }
+
+  .nav-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
   }
 
   .main-nav {
     position: fixed;
     top: 0;
     right: 0;
+    z-index: 2;
     width: min(360px, 88vw);
     height: 100dvh;
     background-color: var(--charcoal-950);

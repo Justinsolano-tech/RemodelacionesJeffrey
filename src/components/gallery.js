@@ -4,15 +4,16 @@ import {
   GALLERY_ITEMS,
   PROJECT_VIDEOS,
 } from '../data/projects.js';
-import { createEl, setBackgroundInert, trapTabFocus } from '../utils/dom.js';
+import { createEl } from '../utils/dom.js';
+import { createModalController } from '../utils/modal.js';
 import { openWhatsAppWithMessage } from './whatsapp.js';
 
-const INITIAL_LIMIT = 18;
+export const GALLERY_INITIAL_LIMIT = 18;
 
 /**
- * Inicializa la galería filtrable accesible (`aria-pressed`), el Lightbox modal
- * con focus trap y restauración de foco, y la subsección de videos reales con audio
- * habilitado y pausa automática de otros reproductores activos.
+ * Inicializa o hidrata la galería filtrable accesible (`aria-pressed`),
+ * el Lightbox sobre `<dialog>` nativo con navegación de teclado/táctil y restauración
+ * de foco, y los recorridos en video con `preload="none"` y pausa mutua.
  */
 export function initGallery() {
   const filtersContainer = document.getElementById('gallery-filters');
@@ -69,65 +70,61 @@ export function initGallery() {
     filtersContainer.replaceChildren(...buttons);
   }
 
-  function renderGallery() {
-    currentFilteredList = GALLERY_ITEMS.filter((item) =>
-      matchesFilter(item, activeCategory)
+  function buildGalleryItemNode(item) {
+    const aspectClass =
+      item.aspect === 'portrait'
+        ? 'is-portrait'
+        : item.aspect === 'wide'
+        ? 'is-wide'
+        : '';
+
+    const stageLabel = STAGE_DEFINITIONS[item.stage]?.label || '';
+    const catLabel = CATEGORY_DEFINITIONS[item.category]?.label || 'Remodelación';
+    const sizes =
+      item.aspect === 'wide'
+        ? '(min-width: 1120px) 620px, (min-width: 768px) 64vw, 94vw'
+        : '(min-width: 1120px) 305px, (min-width: 768px) 32vw, 46vw';
+
+    return createEl(
+      'button',
+      {
+        type: 'button',
+        className: `gallery-item ${aspectClass}`.trim(),
+        dataset: { projectId: item.id },
+        'aria-label': `Ampliar fotografía: ${item.title} (${catLabel})`,
+      },
+      [
+        createEl('img', {
+          src: item.thumb,
+          srcset: item.srcset,
+          sizes,
+          width: item.thumbWidth,
+          height: item.thumbHeight,
+          alt: item.alt,
+          loading: 'lazy',
+          decoding: 'async',
+        }),
+        stageLabel
+          ? createEl('span', {
+              className: `gallery-stage-pill is-${item.stage}`,
+              text: stageLabel,
+            })
+          : null,
+        createEl('span', { className: 'gallery-item-overlay' }, [
+          createEl('span', { className: 'gallery-item-cat', text: catLabel }),
+          createEl('span', { className: 'gallery-item-title', text: item.title }),
+        ]),
+      ]
     );
+  }
 
-    const visibleItems = showAll
-      ? currentFilteredList
-      : currentFilteredList.slice(0, INITIAL_LIMIT);
-
-    const itemNodes = visibleItems.map((item, idx) => {
-      const aspectClass =
-        item.aspect === 'portrait'
-          ? 'is-portrait'
-          : item.aspect === 'wide'
-          ? 'is-wide'
-          : '';
-
-      const stageLabel = STAGE_DEFINITIONS[item.stage]?.label || '';
-      const catLabel = CATEGORY_DEFINITIONS[item.category]?.label || 'Remodelación';
-
-      return createEl(
-        'button',
-        {
-          type: 'button',
-          className: `gallery-item ${aspectClass}`.trim(),
-          dataset: { index: idx },
-          'aria-label': `Ampliar fotografía: ${item.title} (${catLabel})`,
-        },
-        [
-          createEl('img', {
-            src: item.thumb,
-            width: item.thumbWidth,
-            height: item.thumbHeight,
-            alt: item.alt,
-            loading: 'lazy',
-            decoding: 'async',
-          }),
-          stageLabel
-            ? createEl('span', {
-                className: `gallery-stage-pill is-${item.stage}`,
-                text: stageLabel,
-              })
-            : null,
-          createEl('span', { className: 'gallery-item-overlay' }, [
-            createEl('span', { className: 'gallery-item-cat', text: catLabel }),
-            createEl('span', { className: 'gallery-item-title', text: item.title }),
-          ]),
-        ]
-      );
-    });
-
-    gridContainer.replaceChildren(...itemNodes);
-
+  function syncCounterAndLoadMore(visibleCount, totalCount) {
     if (counterEl) {
-      counterEl.textContent = `Mostrando ${visibleItems.length} de ${currentFilteredList.length} fotografías reales`;
+      counterEl.textContent = `Mostrando ${visibleCount} de ${totalCount} fotografías reales`;
     }
 
     if (loadMoreWrap && loadMoreBtn) {
-      const remaining = currentFilteredList.length - visibleItems.length;
+      const remaining = totalCount - visibleCount;
       if (remaining > 0) {
         loadMoreWrap.hidden = false;
         const labelSpan = loadMoreBtn.querySelector('span');
@@ -138,6 +135,36 @@ export function initGallery() {
         loadMoreWrap.hidden = true;
       }
     }
+  }
+
+  function renderGallery() {
+    currentFilteredList = GALLERY_ITEMS.filter((item) =>
+      matchesFilter(item, activeCategory)
+    );
+
+    const visibleItems = showAll
+      ? currentFilteredList
+      : currentFilteredList.slice(0, GALLERY_INITIAL_LIMIT);
+
+    const itemNodes = visibleItems.map((item) => buildGalleryItemNode(item));
+    gridContainer.replaceChildren(...itemNodes);
+    syncCounterAndLoadMore(visibleItems.length, currentFilteredList.length);
+  }
+
+  // Hidratación inicial: evitar reconstruir el DOM si el HTML ya viene pre-renderizado
+  const hasPrerenderedFilters = filtersContainer.querySelectorAll('[data-filter]').length > 0;
+  const hasPrerenderedItems = gridContainer.querySelectorAll('.gallery-item[data-project-id]').length > 0;
+
+  if (!hasPrerenderedFilters) {
+    renderFilters();
+  }
+  if (!hasPrerenderedItems) {
+    renderGallery();
+  } else {
+    syncCounterAndLoadMore(
+      gridContainer.querySelectorAll('.gallery-item').length,
+      currentFilteredList.length
+    );
   }
 
   filtersContainer.addEventListener('click', (e) => {
@@ -166,9 +193,8 @@ export function initGallery() {
     }
   });
 
-  // Lightbox accesible con bloqueo de fondo (inert) y focus trap
+  // Lightbox accesible sobre <dialog> nativo
   const lightbox = document.getElementById('lightbox');
-  const lbBackdrop = document.getElementById('lightbox-backdrop');
   const lbClose = document.getElementById('lightbox-close');
   const lbPrev = document.getElementById('lightbox-prev');
   const lbNext = document.getElementById('lightbox-next');
@@ -178,7 +204,11 @@ export function initGallery() {
   const lbCount = document.getElementById('lightbox-count');
   const lbQuoteBtn = document.getElementById('lightbox-quote-btn');
 
-  let lastFocusedEl = null;
+  const lightboxModal = createModalController(lightbox, {
+    initialFocus: lbClose,
+  });
+
+  let activeTriggerEl = null;
 
   function updateLightboxSlide() {
     const item = currentFilteredList[activeLightboxIndex];
@@ -203,29 +233,12 @@ export function initGallery() {
     preload.src = currentFilteredList[nextIdx].src;
   }
 
-  function openLightbox(index, triggerEl) {
-    if (!lightbox) return;
-    lastFocusedEl = triggerEl instanceof HTMLElement ? triggerEl : document.activeElement;
-    activeLightboxIndex = index;
+  function openLightboxByProjectId(projectId, triggerEl) {
+    const foundIndex = currentFilteredList.findIndex((item) => item.id === projectId);
+    activeLightboxIndex = foundIndex >= 0 ? foundIndex : 0;
+    activeTriggerEl = triggerEl instanceof HTMLElement ? triggerEl : document.activeElement;
     updateLightboxSlide();
-    lightbox.classList.add('is-open');
-    lightbox.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('is-locked');
-    setBackgroundInert(lightbox, true);
-    lbClose?.focus();
-  }
-
-  function closeLightbox({ restoreFocus = true } = {}) {
-    if (!lightbox || !lightbox.classList.contains('is-open')) return;
-    lightbox.classList.remove('is-open');
-    lightbox.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('is-locked');
-    setBackgroundInert(lightbox, false);
-
-    if (restoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-      lastFocusedEl.focus();
-    }
-    lastFocusedEl = null;
+    lightboxModal.open(activeTriggerEl);
   }
 
   function stepLightbox(delta) {
@@ -238,34 +251,29 @@ export function initGallery() {
   gridContainer.addEventListener('click', (e) => {
     const card = e.target.closest('.gallery-item');
     if (!card) return;
-    const idx = Number(card.dataset.index || 0);
-    openLightbox(idx, card);
+    const projectId = card.dataset.projectId || '';
+    openLightboxByProjectId(projectId, card);
   });
 
-  lbClose?.addEventListener('click', () => closeLightbox({ restoreFocus: true }));
-  lbBackdrop?.addEventListener('click', () => closeLightbox({ restoreFocus: true }));
+  lbClose?.addEventListener('click', () => lightboxModal.close({ restoreFocus: true }));
   lbPrev?.addEventListener('click', () => stepLightbox(-1));
   lbNext?.addEventListener('click', () => stepLightbox(1));
 
   lbQuoteBtn?.addEventListener('click', (e) => {
     e.preventDefault();
     const item = currentFilteredList[activeLightboxIndex];
-    const triggerToRestore = lastFocusedEl;
-    closeLightbox({ restoreFocus: false });
+    const triggerToRestore = activeTriggerEl;
+    // Devolver foco si WhatsApp se abre en pestaña nueva; si abre el modal fallback, este tomará el foco
+    lightboxModal.close({ restoreFocus: true });
     const msg = item
       ? `Hola, encontré Remodelaciones Jeffrey en su página web. Vi su proyecto "${item.title}" y me gustaría solicitar una cotización para un trabajo similar.`
       : undefined;
     openWhatsAppWithMessage(msg, triggerToRestore);
   });
 
-  // Navegación por teclado y trampa de foco en Lightbox
+  // Navegación con flechas izquierda/derecha cuando el Lightbox está abierto
   document.addEventListener('keydown', (e) => {
-    if (!lightbox?.classList.contains('is-open')) return;
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      closeLightbox({ restoreFocus: true });
-      return;
-    }
+    if (!lightboxModal.isOpen()) return;
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
       stepLightbox(-1);
@@ -274,9 +282,7 @@ export function initGallery() {
     if (e.key === 'ArrowRight') {
       e.preventDefault();
       stepLightbox(1);
-      return;
     }
-    trapTabFocus(e, lightbox);
   });
 
   // Gestos táctiles (swipe) en Lightbox móvil
@@ -300,34 +306,36 @@ export function initGallery() {
     { passive: true }
   );
 
-  // Videos reales de acabados (con pista de audio activa bajo demanda y pausa mutua)
+  // Videos reales de acabados (preload="none" para ahorrar datos móviles + pausa mutua)
   if (videosGrid) {
-    const videoCards = PROJECT_VIDEOS.map((vid) => {
-      const videoEl = createEl(
-        'video',
-        {
-          controls: true,
-          preload: 'metadata',
-          playsinline: true,
-          poster: vid.poster,
-          'aria-label': vid.title,
-        },
-        [
-          createEl('source', { src: vid.src, type: 'video/mp4' }),
-          'Su navegador no soporta reproducción de video HTML5.',
-        ]
-      );
+    if (!videosGrid.querySelector('.video-card')) {
+      const videoCards = PROJECT_VIDEOS.map((vid) => {
+        const videoEl = createEl(
+          'video',
+          {
+            controls: true,
+            preload: 'none',
+            playsinline: true,
+            poster: vid.poster,
+            'aria-label': vid.title,
+          },
+          [
+            createEl('source', { src: vid.src, type: 'video/mp4' }),
+            'Su navegador no soporta reproducción de video HTML5.',
+          ]
+        );
 
-      return createEl('article', { className: 'video-card' }, [
-        createEl('div', { className: 'video-player-wrap' }, [videoEl]),
-        createEl('div', { className: 'video-meta' }, [
-          createEl('h4', { text: vid.title }),
-          createEl('p', { text: vid.subtitle }),
-        ]),
-      ]);
-    });
+        return createEl('article', { className: 'video-card' }, [
+          createEl('div', { className: 'video-player-wrap' }, [videoEl]),
+          createEl('div', { className: 'video-meta' }, [
+            createEl('h4', { text: vid.title }),
+            createEl('p', { text: vid.subtitle }),
+          ]),
+        ]);
+      });
 
-    videosGrid.replaceChildren(...videoCards);
+      videosGrid.replaceChildren(...videoCards);
+    }
 
     // Pausar otros videos cuando comienza la reproducción de uno nuevo
     const videoEls = videosGrid.querySelectorAll('video');
@@ -341,7 +349,4 @@ export function initGallery() {
       });
     });
   }
-
-  renderFilters();
-  renderGallery();
 }

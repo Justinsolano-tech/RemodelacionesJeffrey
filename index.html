@@ -11,7 +11,6 @@
   <meta name="author" content="Remodelaciones Jeffrey" />
   <meta name="theme-color" content="#111113" />
 
-
   <meta name="google-site-verification" content="nF0bNEtj38VT-saEW4BNtuVndEP7U9mB99at1hBKpxs" />
   <!-- Canonical URL -->
   <link rel="canonical" href="https://remodelacionesjeffrey.sronnyjose979.workers.dev/" />
@@ -55,8 +54,11 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
 
-  <!-- Preload Hero Image -->
-  <link rel="preload" as="image" href="/images/Trabajos/IMG-20261126-WA0123.jpg" />
+  <!-- Preload Hero Image (Responsivo para optimizar LCP en móvil y escritorio) -->
+  <link rel="preload" as="image"
+    href="/images/Trabajos/IMG-20261126-WA0123.jpg"
+    imagesrcset="/images/optimized/thumbs/IMG-20261126-WA0123.jpg 680w, /images/Trabajos/IMG-20261126-WA0123.jpg 1196w"
+    imagesizes="100vw" />
 
   <!-- Datos Estructurados Schema.org: HomeAndConstructionBusiness (Sin apellidos ni datos personales sensibles) -->
   <script type="application/ld+json">
@@ -150,6 +152,7 @@
 
   <!-- ==================== A. HEADER ==================== -->
   <header class="site-header" id="site-header">
+    <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
     <div class="container header-inner">
       <a href="#inicio" class="brand" aria-label="Remodelaciones Jeffrey - Ir al inicio">
         <span class="brand-monogram" aria-hidden="true">RJ</span>
@@ -169,7 +172,7 @@
           <li><a href="#contacto" class="nav-link">Contacto</a></li>
         </ul>
         <div class="nav-mobile-cta">
-          <a href="#contacto" class="btn btn-gold btn-full js-whatsapp-cta" data-wa-context="Menu Móvil">
+          <a href="#contacto" class="btn btn-gold btn-full js-whatsapp-cta" data-wa-context="Menú móvil">
             <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
               <use href="#icon-whatsapp" />
             </svg>
@@ -201,9 +204,11 @@
     <section class="hero-section" id="inicio" aria-labelledby="hero-title">
       <div class="hero-media" aria-hidden="true">
         <img src="/images/Trabajos/IMG-20261126-WA0123.jpg"
+          srcset="/images/optimized/thumbs/IMG-20261126-WA0123.jpg 680w, /images/Trabajos/IMG-20261126-WA0123.jpg 1196w"
+          sizes="100vw"
           width="1196" height="897"
           alt="Trabajo real de remodelación interior y cielorraso machihembrado por Remodelaciones Jeffrey"
-          class="hero-bg-img" id="hero-bg-img" fetchpriority="high" />
+          class="hero-bg-img" id="hero-bg-img" fetchpriority="high" decoding="async" />
         <div class="hero-overlay"></div>
       </div>
 
@@ -232,7 +237,7 @@
                   stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
-            <a href="#contacto" class="btn btn-glass js-whatsapp-cta" data-wa-context="Portada Principal">
+            <a href="#contacto" class="btn btn-glass js-whatsapp-cta" data-wa-context="Portada principal">
               <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
                 <use href="#icon-whatsapp" />
               </svg>
@@ -248,32 +253,7 @@
             <span class="showcase-location">Solo GAM</span>
           </div>
           <div class="hero-thumbs" id="hero-thumbs" role="group" aria-label="Seleccionar fotografía de portada">
-            <button type="button" class="hero-thumb is-active" aria-pressed="true"
-              data-hero-src="/images/Trabajos/IMG-20261126-WA0123.jpg" data-hero-width="1196" data-hero-height="897"
-              data-hero-caption="Cielorraso acabado madera" aria-label="Ver fotografía: Cielorraso acabado madera">
-              <img src="/images/optimized/thumbs/IMG-20261126-WA0123.jpg" width="680" height="510"
-                alt="Miniatura de cielorraso madera" />
-            </button>
-            <button type="button" class="hero-thumb" aria-pressed="false"
-              data-hero-src="/images/Trabajos/IMG-20261126-WA0114.jpg" data-hero-width="1196" data-hero-height="897"
-              data-hero-caption="Instalación nivelada de pisos"
-              aria-label="Ver fotografía: Instalación nivelada de pisos">
-              <img src="/images/optimized/thumbs/IMG-20261126-WA0114.jpg" width="680" height="510"
-                alt="Miniatura de instalación de piso" />
-            </button>
-            <button type="button" class="hero-thumb" aria-pressed="false"
-              data-hero-src="/images/Trabajos/IMG-20261126-WA0073.jpg" data-hero-width="1196" data-hero-height="896"
-              data-hero-caption="Renovación de pintura exterior"
-              aria-label="Ver fotografía: Renovación de pintura exterior">
-              <img src="/images/optimized/thumbs/IMG-20261126-WA0073.jpg" width="680" height="509"
-                alt="Miniatura de fachada pintada" />
-            </button>
-            <button type="button" class="hero-thumb" aria-pressed="false"
-              data-hero-src="/images/Trabajos/IMG-20261126-WA0060.jpg" data-hero-width="1280" data-hero-height="960"
-              data-hero-caption="Cubiertas y ampliaciones" aria-label="Ver fotografía: Cubiertas y ampliaciones">
-              <img src="/images/optimized/thumbs/IMG-20261126-WA0060.jpg" width="680" height="510"
-                alt="Miniatura de cubierta nueva" />
-            </button>
+            <!-- SSR:HERO_THUMBS -->
           </div>
           <p class="hero-caption" id="hero-caption" aria-live="polite">Cielorraso acabado madera</p>
         </aside>
@@ -314,12 +294,12 @@
         </div>
 
         <div class="services-grid" id="services-grid">
-          <!-- Renderizado dinámicamente desde src/data/config.js -->
+          <!-- SSR:SERVICES_GRID -->
         </div>
       </div>
     </section>
 
-    <!-- ==================== E. ANTES Y DESPUÉS ==================== -->
+    <!-- ==================== D. ANTES Y DESPUÉS ==================== -->
     <section class="section dark-section ba-section" id="antes-despues" aria-labelledby="ba-title">
       <div class="container">
         <div class="section-header reveal">
@@ -339,12 +319,12 @@
         </div>
 
         <div class="ba-grid" id="ba-grid">
-          <!-- Comparadores interactivos generados desde BEFORE_AFTER_PAIRS -->
+          <!-- SSR:BA_GRID -->
         </div>
       </div>
     </section>
 
-    <!-- ==================== D. GALERÍA DE PROYECTOS ==================== -->
+    <!-- ==================== E. GALERÍA DE PROYECTOS ==================== -->
     <section class="section gallery-section" id="proyectos" aria-labelledby="gallery-title">
       <div class="container">
         <div class="section-header reveal">
@@ -366,19 +346,19 @@
         <!-- Filtros por categoría -->
         <div class="gallery-toolbar reveal">
           <div class="gallery-filters" id="gallery-filters" role="group" aria-label="Filtrar proyectos por categoría">
-            <!-- Botones generados dinámicamente con aria-pressed -->
+            <!-- SSR:GALLERY_FILTERS -->
           </div>
-          <p class="gallery-counter" id="gallery-counter" aria-live="polite"></p>
+          <p class="gallery-counter" id="gallery-counter" aria-live="polite"><!-- SSR:GALLERY_COUNTER --></p>
         </div>
 
         <!-- Grid tipo Masonry / Editorial -->
         <div class="gallery-grid" id="gallery-grid">
-          <!-- Fotografías renderizadas dinámicamente -->
+          <!-- SSR:GALLERY_GRID -->
         </div>
 
         <div class="gallery-load-more-wrap" id="gallery-more-wrap">
           <button type="button" class="btn btn-outline-dark" id="gallery-load-more">
-            <span>Mostrar todas las fotografías</span>
+            <span><!-- SSR:GALLERY_LOAD_MORE_LABEL --></span>
           </button>
         </div>
 
@@ -392,7 +372,7 @@
             <p class="videos-note">Registros directos en obra sin edición artificial.</p>
           </div>
           <div class="videos-grid" id="videos-grid">
-            <!-- Videos renderizados desde PROJECT_VIDEOS -->
+            <!-- SSR:VIDEOS_GRID -->
           </div>
         </div>
       </div>
@@ -502,7 +482,7 @@
               <p class="contact-direct-text">
                 Envíe fotografías del área o descríbanos el trabajo que necesita para brindarle una orientación clara.
               </p>
-              <a href="#contacto" class="btn btn-gold btn-full js-whatsapp-cta" data-wa-context="Sección de Contacto">
+              <a href="#contacto" class="btn btn-gold btn-full js-whatsapp-cta" data-wa-context="Sección de contacto">
                 <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
                   <use href="#icon-whatsapp" />
                 </svg>
@@ -511,6 +491,10 @@
             </div>
 
             <dl class="contact-meta">
+              <div class="contact-meta-item">
+                <dt>Teléfono y WhatsApp</dt>
+                <dd><a href="tel:+50684981055" class="contact-phone-link">+506 8498-1055</a></dd>
+              </div>
               <div class="contact-meta-item">
                 <dt>Zona de cobertura</dt>
                 <dd>Exclusivamente en la Gran Área Metropolitana (GAM)</dd>
@@ -535,7 +519,7 @@
                 <label for="client-name">Su nombre <span aria-hidden="true">*</span></label>
                 <input type="text" id="client-name" name="name" placeholder="Ej. Andrés" minlength="2" maxlength="80"
                   required autocomplete="given-name" aria-describedby="error-name" />
-                <span class="field-error" id="error-name" role="alert"></span>
+                <span class="field-error" id="error-name" aria-live="polite"></span>
               </div>
 
               <div class="form-row">
@@ -543,21 +527,15 @@
                   <label for="client-phone">Número de teléfono <span aria-hidden="true">*</span></label>
                   <input type="tel" id="client-phone" name="phone" placeholder="Ej. 8888-8888" minlength="8"
                     maxlength="25" required autocomplete="tel" aria-describedby="error-phone" />
-                  <span class="field-error" id="error-phone" role="alert"></span>
+                  <span class="field-error" id="error-phone" aria-live="polite"></span>
                 </div>
 
                 <div class="form-group">
                   <label for="work-type">Tipo de trabajo <span aria-hidden="true">*</span></label>
                   <select id="work-type" name="workType" required aria-describedby="error-workType">
-                    <option value="" disabled selected>Seleccione un servicio</option>
-                    <option value="Remodelaciones generales" data-service-id="remodelaciones">Remodelaciones generales</option>
-                    <option value="Pintura" data-service-id="pintura">Pintura</option>
-                    <option value="Instalación o renovación de pisos" data-service-id="pisos">Instalación o renovación de pisos</option>
-                    <option value="Remodelación de baño" data-service-id="banos">Remodelación de baño</option>
-                    <option value="Remodelación de cocina" data-service-id="cocinas">Remodelación de cocina</option>
-                    <option value="Varios servicios combinados" data-service-id="combinados">Varios servicios combinados</option>
+                    <!-- SSR:WORK_TYPE_OPTIONS -->
                   </select>
-                  <span class="field-error" id="error-workType" role="alert"></span>
+                  <span class="field-error" id="error-workType" aria-live="polite"></span>
                 </div>
               </div>
 
@@ -566,7 +544,7 @@
                 <textarea id="project-desc" name="description" rows="4" minlength="8" maxlength="700"
                   placeholder="Cuéntenos brevemente qué desea realizar, su ubicación dentro de la GAM (San José, Alajuela, Heredia o Cartago) y cualquier detalle relevante..."
                   required aria-describedby="error-description"></textarea>
-                <span class="field-error" id="error-description" role="alert"></span>
+                <span class="field-error" id="error-description" aria-live="polite"></span>
               </div>
 
               <button type="submit" class="btn btn-gold btn-full form-submit-btn">
@@ -638,7 +616,8 @@
 
         <div class="footer-col">
           <h3 class="footer-heading">Contacto Directo</h3>
-          <p class="footer-cta-note">Solicite información o cotización para su próximo proyecto.</p>
+          <p class="footer-cta-note">Solicite información o cotización al <a href="tel:+50684981055"
+              class="contact-phone-link">+506 8498-1055</a> o por WhatsApp.</p>
           <a href="#contacto" class="btn btn-outline-gold js-whatsapp-cta" data-wa-context="Pie de página">
             <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
               <use href="#icon-whatsapp" />
@@ -649,7 +628,8 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; <span id="current-year"></span> Remodelaciones Jeffrey. Todos los derechos reservados.</p>
+        <p>&copy; <span id="current-year"><!-- SSR:CURRENT_YEAR --></span> Remodelaciones Jeffrey. Todos los derechos
+          reservados.</p>
         <p class="footer-country">Gran Área Metropolitana (GAM), Costa Rica</p>
       </div>
     </div>
@@ -664,10 +644,8 @@
     <span class="whatsapp-fab-label">Cotizar</span>
   </a>
 
-  <!-- ==================== LIGHTBOX MODAL ==================== -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true"
-    aria-labelledby="lightbox-title">
-    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+  <!-- ==================== LIGHTBOX MODAL (<dialog> nativo) ==================== -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-dialog">
       <header class="lightbox-topbar">
         <div class="lightbox-meta">
@@ -691,7 +669,8 @@
         </button>
 
         <figure class="lightbox-figure">
-          <img src="" alt="" id="lightbox-img" class="lightbox-img" />
+          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" id="lightbox-img"
+            class="lightbox-img" />
           <figcaption class="lightbox-caption">
             <h3 id="lightbox-title" class="lightbox-title"></h3>
             <a href="#contacto" class="lightbox-quote-link" id="lightbox-quote-btn">
@@ -708,12 +687,10 @@
         </button>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- ==================== MODAL DE RESPALDO WHATSAPP ==================== -->
-  <div class="wa-modal" id="wa-modal" role="dialog" aria-modal="true" aria-hidden="true"
-    aria-labelledby="wa-modal-title">
-    <div class="wa-modal-backdrop" id="wa-modal-backdrop"></div>
+  <!-- ==================== MODAL DE RESPALDO WHATSAPP (<dialog> nativo) ==================== -->
+  <dialog class="wa-modal" id="wa-modal" aria-labelledby="wa-modal-title">
     <div class="wa-modal-card">
       <div class="wa-modal-header">
         <span class="eyebrow-small">Contacto por WhatsApp</span>
@@ -736,11 +713,11 @@
         <button type="button" class="btn btn-outline-light" id="wa-modal-ok">Entendido</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <script type="module" src="/src/main.js"></script>
   <!-- Cloudflare Web Analytics -->
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+  <script defer crossorigin="anonymous" src="https://static.cloudflareinsights.com/beacon.min.js"
     data-cf-beacon='{"token": "6b179369246143f9973c5282e96a90a7"}'></script>
   <!-- End Cloudflare Web Analytics -->
 </body>

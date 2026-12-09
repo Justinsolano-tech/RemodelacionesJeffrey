@@ -3,8 +3,9 @@ import { IMAGE_DIMENSIONS } from './mediaMeta.js';
 /**
  * CONFIGURACIÓN CENTRALIZADA - REMODELACIONES JEFFREY
  * ====================================================
- * Fuente única de verdad para datos del negocio, número oficial de WhatsApp,
- * categorías válidas, servicios confirmados y opciones del formulario de cotización.
+ * Fuente única de verdad para datos del negocio, dominio actual, número oficial
+ * de WhatsApp, categorías válidas, escenas del Hero, servicios confirmados y
+ * opciones del formulario de cotización.
  *
  * Formato de WHATSAPP_NUMBER:
  * - Código de país (506 para Costa Rica) + número, sin espacios, guiones ni "+".
@@ -14,30 +15,33 @@ import { IMAGE_DIMENSIONS } from './mediaMeta.js';
  */
 
 export const CATEGORY_DEFINITIONS = Object.freeze({
-  remodelaciones: { id: 'remodelaciones', label: 'Remodelaciones generales' },
-  pintura: { id: 'pintura', label: 'Pintura' },
-  pisos: { id: 'pisos', label: 'Pisos' },
-  banos: { id: 'banos', label: 'Baños' },
-  cocinas: { id: 'cocinas', label: 'Cocinas' },
+  remodelaciones: Object.freeze({ id: 'remodelaciones', label: 'Remodelaciones generales' }),
+  pintura: Object.freeze({ id: 'pintura', label: 'Pintura' }),
+  pisos: Object.freeze({ id: 'pisos', label: 'Pisos' }),
+  banos: Object.freeze({ id: 'banos', label: 'Baños' }),
+  cocinas: Object.freeze({ id: 'cocinas', label: 'Cocinas' }),
 });
 
 export const STAGE_DEFINITIONS = Object.freeze({
-  despues: { id: 'despues', label: 'Acabado final' },
-  antes: { id: 'antes', label: 'Antes / Proceso' },
-  proceso: { id: 'proceso', label: 'En ejecución' },
+  despues: Object.freeze({ id: 'despues', label: 'Acabado final' }),
+  antes: Object.freeze({ id: 'antes', label: 'Antes / Proceso' }),
+  proceso: Object.freeze({ id: 'proceso', label: 'En ejecución' }),
 });
 
-export const SITE_CONFIG = {
+export const SITE_CONFIG = Object.freeze({
   businessName: 'Remodelaciones Jeffrey',
   shortName: 'Jeffrey',
+  siteUrl: 'https://remodelacionesjeffrey.sronnyjose979.workers.dev',
   location: 'Gran Área Metropolitana (GAM), Costa Rica',
 
-  // Número oficial de WhatsApp confirmado para atención comercial
+  // Número oficial de WhatsApp y teléfono confirmado para atención comercial
   WHATSAPP_NUMBER: '50684981055',
+  phoneDisplay: '+506 8498-1055',
+  phoneHref: 'tel:+50684981055',
 
   // Límite seguro para la URL wa.me y los campos del formulario
   maxWhatsAppMessageLength: 1500,
-  formLimits: {
+  formLimits: Object.freeze({
     nameMin: 2,
     nameMax: 80,
     phoneMinDigits: 8,
@@ -45,21 +49,50 @@ export const SITE_CONFIG = {
     phoneMaxChars: 25,
     descriptionMin: 8,
     descriptionMax: 700,
-  },
+  }),
 
   // Mensaje predeterminado para los botones generales de WhatsApp
   defaultWhatsAppMessage:
     'Hola, encontré Remodelaciones Jeffrey en su página web y me gustaría solicitar información sobre un trabajo de remodelación.',
 
   // Rutas base para las fotografías del portafolio
-  paths: {
+  paths: Object.freeze({
     originals: '/images/Trabajos',
     thumbnails: '/images/optimized/thumbs',
-  },
+  }),
+
+  // Escenas reales para el selector interactivo de la portada (Hero)
+  heroSlides: Object.freeze([
+    Object.freeze({
+      file: 'IMG-20261126-WA0123.jpg',
+      caption: 'Cielorraso acabado madera',
+      thumbAlt: 'Miniatura de cielorraso madera',
+      heroAlt:
+        'Trabajo real de remodelación interior y cielorraso machihembrado por Remodelaciones Jeffrey',
+    }),
+    Object.freeze({
+      file: 'IMG-20261126-WA0114.jpg',
+      caption: 'Instalación nivelada de pisos',
+      thumbAlt: 'Miniatura de instalación de piso',
+      heroAlt: 'Instalación nivelada de piso cerámico de gran formato por Remodelaciones Jeffrey',
+    }),
+    Object.freeze({
+      file: 'IMG-20261126-WA0073.jpg',
+      caption: 'Renovación de pintura exterior',
+      thumbAlt: 'Miniatura de fachada pintada',
+      heroAlt: 'Renovación integral de pintura exterior en fachada residencial',
+    }),
+    Object.freeze({
+      file: 'IMG-20261126-WA0060.jpg',
+      caption: 'Cubiertas y ampliaciones',
+      thumbAlt: 'Miniatura de cubierta nueva',
+      heroAlt: 'Construcción de cubierta metálica con iluminación natural cenital',
+    }),
+  ]),
 
   // Servicios oficiales confirmados (no agregar servicios no verificados)
-  services: [
-    {
+  services: Object.freeze([
+    Object.freeze({
       id: 'remodelaciones',
       number: '01',
       title: 'Remodelaciones generales',
@@ -68,10 +101,11 @@ export const SITE_CONFIG = {
       description:
         'Renovación integral de espacios residenciales y comerciales, techos, cielorrasos, cerramientos, estructuras y mejoras constructivas con acabados limpios.',
       image: 'IMG-20261126-WA0123.jpg',
-      imageAlt: 'Acabado de cielorraso machihembrado en remodelación interior por Remodelaciones Jeffrey',
+      imageAlt:
+        'Acabado de cielorraso machihembrado en remodelación interior por Remodelaciones Jeffrey',
       filterCategory: 'remodelaciones',
-    },
-    {
+    }),
+    Object.freeze({
       id: 'pintura',
       number: '02',
       title: 'Pintura',
@@ -82,8 +116,8 @@ export const SITE_CONFIG = {
       image: 'IMG-20261126-WA0073.jpg',
       imageAlt: 'Fachada residencial renovada con trabajo profesional de pintura exterior',
       filterCategory: 'pintura',
-    },
-    {
+    }),
+    Object.freeze({
       id: 'pisos',
       number: '03',
       title: 'Pisos',
@@ -92,10 +126,11 @@ export const SITE_CONFIG = {
       description:
         'Instalación y renovación de pisos cerámicos y porcelanato con nivelación precisa, así como conformación de contrapisos y losas de concreto.',
       image: 'IMG-20261126-WA0114.jpg',
-      imageAlt: 'Instalación nivelada de piso cerámico de gran formato con espaciadores de precisión',
+      imageAlt:
+        'Instalación nivelada de piso cerámico de gran formato con espaciadores de precisión',
       filterCategory: 'pisos',
-    },
-    {
+    }),
+    Object.freeze({
       id: 'banos',
       number: '04',
       title: 'Baños',
@@ -107,8 +142,8 @@ export const SITE_CONFIG = {
       imageAlt: 'Trabajo de enchape cerámico en pared y acabado limpio de superficies',
       filterCategory: 'remodelaciones',
       badge: 'Cotización personalizada',
-    },
-    {
+    }),
+    Object.freeze({
       id: 'cocinas',
       number: '05',
       title: 'Cocinas',
@@ -120,17 +155,17 @@ export const SITE_CONFIG = {
       imageAlt: 'Instalación de cielorraso en PVC de acabado brillante y fácil limpieza',
       filterCategory: 'remodelaciones',
       badge: 'Cotización personalizada',
-    },
-  ],
+    }),
+  ]),
 
   // Opciones adicionales del selector de tipo de trabajo
-  extraWorkTypeOptions: [
-    {
+  extraWorkTypeOptions: Object.freeze([
+    Object.freeze({
       id: 'combinados',
       label: 'Varios servicios combinados',
-    },
-  ],
-};
+    }),
+  ]),
+});
 
 /**
  * Devuelve la lista completa y estable de opciones para el selector del formulario,
@@ -167,6 +202,19 @@ export function resolveImageAsset(file) {
     thumbHeight,
     srcset: `${thumb} ${thumbWidth}w, ${orig} ${origWidth}w`,
   };
+}
+
+/**
+ * Construye el mensaje predeterminado o contextualizado para enlaces generales de WhatsApp.
+ * @param {string} [context]
+ * @returns {string}
+ */
+export function buildContextualWhatsAppMessage(context) {
+  const cleanContext = (context || '').trim();
+  if (!cleanContext) {
+    return SITE_CONFIG.defaultWhatsAppMessage;
+  }
+  return `Hola, encontré Remodelaciones Jeffrey en su página web (${cleanContext}) y me gustaría solicitar información sobre un trabajo de remodelación.`;
 }
 
 /**

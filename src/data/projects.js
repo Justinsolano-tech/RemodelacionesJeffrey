@@ -57,10 +57,12 @@ export const BEFORE_AFTER_PAIRS = [
     before: {
       ...imgPath('IMG-20261126-WA0107.jpg'),
       alt: 'Estado previo de pared lateral con humedad inferior y parches de reparación',
+      focusPos: '50% 42%',
     },
     after: {
       ...imgPath('IMG-20261126-WA0101.jpg'),
       alt: 'Pared lateral completamente restaurada y pintada con acabado liso',
+      focusPos: '50% 50%',
     },
   },
   {
@@ -72,10 +74,12 @@ export const BEFORE_AFTER_PAIRS = [
     before: {
       ...imgPath('IMG-20261126-WA0111.jpg'),
       alt: 'Estado previo de tapia y portón frontal con pintura desgastada',
+      focusPos: '50% 38%',
     },
     after: {
       ...imgPath('IMG-20261126-WA0104.jpg'),
       alt: 'Tapia perimetral renovada con pintura nueva en armonía con la vivienda',
+      focusPos: '50% 50%',
     },
   },
   {
@@ -132,10 +136,12 @@ export const BEFORE_AFTER_PAIRS = [
     before: {
       ...imgPath('IMG-20261126-WA0143.jpg'),
       alt: 'Aplicación inicial de mortero adhesivo y primeras piezas de revestimiento en muro',
+      focusPos: '50% 78%',
     },
     after: {
       ...imgPath('IMG-20261126-WA0135.jpg'),
       alt: 'Muro terminado con zócalo completo de revestimiento tipo piedra y pintura uniforme',
+      focusPos: '50% 68%',
     },
   },
   {
@@ -147,10 +153,12 @@ export const BEFORE_AFTER_PAIRS = [
     before: {
       ...imgPath('IMG-20261126-WA0065.jpg'),
       alt: 'Estructura metálica de techo en montaje sobre patio interno',
+      focusPos: '50% 56%',
     },
     after: {
       ...imgPath('IMG-20261119-WA0028.jpg'),
       alt: 'Cubierta instalada vista desde el interior con paneles de iluminación natural',
+      focusPos: '50% 56%',
     },
   },
 ].map((pair) => ({
