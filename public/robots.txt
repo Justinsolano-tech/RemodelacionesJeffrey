@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://remodelacionesjeffrey.sronnyjose979.workers.dev/sitemap.xml

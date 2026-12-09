@@ -630,6 +630,17 @@ ul {
   max-width: 16ch;
 }
 
+.hero-brand-kicker {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: clamp(0.82rem, 1.1vw, 0.96rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+  margin-bottom: 0.65rem;
+}
+
 .hero-title em {
   font-style: italic;
   font-weight: 500;

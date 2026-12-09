@@ -11,7 +11,7 @@
 export const SITE_CONFIG = {
   businessName: 'Remodelaciones Jeffrey',
   shortName: 'Jeffrey',
-  location: 'Costa Rica',
+  location: 'Gran Área Metropolitana (GAM), Costa Rica',
 
   // =========================================================================
   // PENDIENTE DE CONFIGURAR: Ingrese aquí el número de WhatsApp oficial
