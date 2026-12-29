@@ -71,6 +71,13 @@ export const SITE_CONFIG = Object.freeze({
         'Trabajo real de remodelación interior y cielorraso machihembrado por Remodelaciones Jeffrey',
     }),
     Object.freeze({
+      file: 'IMG-20261207-WA0015.jpg',
+      caption: 'Remodelación de oficinas y gypsum',
+      thumbAlt: 'Miniatura de sala corporativa remodelada',
+      heroAlt:
+        'Remodelación de sala corporativa con cenefa curva en gypsum, cielo acústico e iluminación LED',
+    }),
+    Object.freeze({
       file: 'IMG-20261126-WA0114.jpg',
       caption: 'Instalación nivelada de pisos',
       thumbAlt: 'Miniatura de instalación de piso',
@@ -81,12 +88,6 @@ export const SITE_CONFIG = Object.freeze({
       caption: 'Renovación de pintura exterior',
       thumbAlt: 'Miniatura de fachada pintada',
       heroAlt: 'Renovación integral de pintura exterior en fachada residencial',
-    }),
-    Object.freeze({
-      file: 'IMG-20261126-WA0060.jpg',
-      caption: 'Cubiertas y ampliaciones',
-      thumbAlt: 'Miniatura de cubierta nueva',
-      heroAlt: 'Construcción de cubierta metálica con iluminación natural cenital',
     }),
   ]),
 

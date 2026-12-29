@@ -75,12 +75,12 @@ if (fs.existsSync(distIndex)) {
   const count = (re) => (html.match(re) || []).length;
 
   assert(!html.includes('<!-- SSR:'), '[BUILD] Quedaron marcadores <!-- SSR:... --> sin reemplazar en dist/index.html');
-  assert(count(/class="service-card\b/g) === 5, '[BUILD] dist/index.html no contiene las 5 tarjetas .service-card');
-  assert(count(/data-ba-slider/g) === 8, '[BUILD] dist/index.html no contiene los 8 comparadores Antes/Después');
+  assert(count(/class="service-card\b/g) === SITE_CONFIG.services.length, '[BUILD] dist/index.html no contiene todas las tarjetas .service-card');
+  assert(count(/data-ba-slider/g) === BEFORE_AFTER_PAIRS.length, '[BUILD] dist/index.html no contiene todos los comparadores Antes/Después');
   assert(count(/class="gallery-item(?:\s|")/g) === 18, '[BUILD] dist/index.html no contiene las 18 fotos iniciales de galería');
   assert(count(/class="filter-btn(?:\s|")/g) === 6, '[BUILD] dist/index.html no contiene los 6 botones de filtro activos');
-  assert(count(/class="video-card(?:\s|")/g) === 3, '[BUILD] dist/index.html no contiene las 3 tarjetas de video');
-  assert(count(/<video[^>]*preload="none"/g) === 3, '[BUILD] Los 3 videos deben tener preload="none"');
+  assert(count(/class="video-card(?:\s|")/g) === PROJECT_VIDEOS.length, '[BUILD] dist/index.html no contiene todas las tarjetas de video');
+  assert(count(/<video[^>]*preload="none"/g) === PROJECT_VIDEOS.length, '[BUILD] Todos los videos deben tener preload="none"');
   assert(count(/<dialog\s+class="/g) === 2, '[BUILD] dist/index.html debe incluir los 2 elementos <dialog> nativos');
   assert(count(/href="https:\/\/wa\.me\/50684981055\?text=/g) >= 11, '[BUILD] Faltan enlaces directos wa.me en HTML estático');
   assert(count(/href="tel:\+50684981055"/g) >= 2, '[BUILD] Faltan enlaces directos tel: en HTML estático');
@@ -114,7 +114,7 @@ if (fs.existsSync(distIndex)) {
   }
 
   console.log(
-    `[OK] HTML estático validado: orden de secciones (${secOrder.join(' -> ')}), 5 servicios, 8 comparadores, 18 fotos iniciales, 3 videos preload="none", 2 <dialog>, 404.html y ${urls.size} rutas en dist/ verificadas.`
+    `[OK] HTML estático validado: orden de secciones (${secOrder.join(' -> ')}), ${SITE_CONFIG.services.length} servicios, ${BEFORE_AFTER_PAIRS.length} comparadores, 18 fotos iniciales (${GALLERY_ITEMS.length} totales en catálogo), ${PROJECT_VIDEOS.length} videos preload="none", 2 <dialog>, 404.html y ${urls.size} rutas en dist/ verificadas.`
   );
 }
 
