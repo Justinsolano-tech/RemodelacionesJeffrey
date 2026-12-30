@@ -13,7 +13,7 @@ Sitio web comercial desarrollado con **Vite**, **HTML5 semántico pre-renderizad
 - `src/data/projects.js`: Catálogo curado de fotografías reales, parejas verificadas de antes/después (con puntos focales `focusPos` para parejas de orientación mixta) y recorridos en video.
 - `src/components/`: Módulos de interfaz (`navigation.js`, `services.js`, `beforeAfter.js`, `gallery.js`, `whatsapp.js`).
 - `src/utils/`: Construcción segura y endurecida de nodos DOM (`dom.js`), controlador accesible de `<dialog>` (`modal.js`) y observador compartido de animaciones (`reveal.js`).
-- `public/images/Trabajos/` y `public/images/optimized/thumbs/`: Fotografías originales, miniaturas optimizadas y videos activos incluidos en el build (`dist/`).
+- `public/images/Trabajos/<categoria>/` y `public/images/optimized/thumbs/<categoria>/`: Fotografías originales, miniaturas optimizadas (`680px`) y videos activos organizados en subcarpetas por categoría (`remodelaciones/`, `pintura/`, `pisos/`, `banos/`, `cocinas/` y `videos/`) con nombres descriptivos SEO (`<categoria>-<nn>-<descripcion>.jpg`).
 - `public/_headers`: Encabezados de seguridad HTTP (CSP, HSTS, COOP, CORP, `X-Frame-Options`, `Permissions-Policy`, `Referrer-Policy` y `X-Content-Type-Options`).
 - `scripts/verify-site.mjs`: Script de verificación automatizada de activos, dimensiones, seguridad de URLs y HTML compilado.
 - `media-archive/`: Respaldo local en el repositorio de las tomas repetidas y videos descartados para conservar el material fuente sin inflar el despliegue en `dist/`.

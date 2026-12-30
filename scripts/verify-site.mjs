@@ -54,7 +54,7 @@ assert(
 assert(!isSafeAttributeUrl('javascript:alert(1)'), '[SEGURIDAD] isSafeAttributeUrl permitió javascript:');
 assert(!isSafeAttributeUrl('data:text/html,<script>alert(1)</script>'), '[SEGURIDAD] isSafeAttributeUrl permitió data:text/html');
 assert(!isSafeAttributeUrl('//evil.example.com'), '[SEGURIDAD] isSafeAttributeUrl permitió URL protocol-relative');
-assert(isSafeAttributeUrl('/images/Trabajos/IMG-20261126-WA0123.jpg'), '[SEGURIDAD] isSafeAttributeUrl bloqueó ruta local válida');
+assert(isSafeAttributeUrl('/images/Trabajos/remodelaciones/remodelaciones-05-cielorraso-decorativo-acabado-madera.jpg'), '[SEGURIDAD] isSafeAttributeUrl bloqueó ruta local válida');
 assert(isSafeAttributeUrl('https://wa.me/50684981055'), '[SEGURIDAD] isSafeAttributeUrl bloqueó https:// válido');
 assert(isSafeAttributeUrl('tel:+50684981055'), '[SEGURIDAD] isSafeAttributeUrl bloqueó tel: válido');
 assert(

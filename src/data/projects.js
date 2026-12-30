@@ -40,12 +40,12 @@ export const BEFORE_AFTER_PAIRS = [
     description:
       'Armado de perfilería metálica curva en gypsum, tratamiento acústico central, iluminación suspendida y acabados integrales de oficina.',
     before: {
-      ...imgPath('IMG-20261126-WA0151.jpg'),
+      ...imgPath('remodelaciones/remodelaciones-49-estructura-colgante-bandeja-arquitectonica.jpg'),
       alt: 'Estructura metálica curva en gypsum en proceso de montaje sobre sala corporativa',
       focusPos: '50% 42%',
     },
     after: {
-      ...imgPath('IMG-20261207-WA0023.jpg'),
+      ...imgPath('remodelaciones/remodelaciones-37-sala-juntas-panoramica-cenefa-acustica.jpg'),
       alt: 'Sala de juntas corporativa terminada con cenefa curva acústica, iluminación LED y acabados limpios',
       focusPos: '50% 34%',
     },
@@ -57,12 +57,12 @@ export const BEFORE_AFTER_PAIRS = [
     description:
       'Preparación y repello nivelado con guías sobre muro de mampostería para instalación completa de enchape texturizado con ajuste eléctrico.',
     before: {
-      ...imgPath('IMG-20261126-WA0136.jpg'),
+      ...imgPath('remodelaciones/remodelaciones-58-preparacion-repello-base-revestimiento.jpg'),
       alt: 'Pared interior en repello rústico con regla guía nivelada previo al enchape',
       focusPos: '50% 50%',
     },
     after: {
-      ...imgPath('IMG-20261126-WA0117.jpg'),
+      ...imgPath('remodelaciones/remodelaciones-55-pared-interior-revestida-piedra-texturizada.jpg'),
       alt: 'Muro interior completamente revestido en piedra decorativa clara con junta continua',
       focusPos: '50% 50%',
     },
@@ -74,12 +74,12 @@ export const BEFORE_AFTER_PAIRS = [
     description:
       'Levantamiento desde cero con estructura galvanizada, forro en gypsum, empastado liso, pintura e instalación de puerta y ventanales.',
     before: {
-      ...imgPath('IMG-20261207-WA0049.jpg'),
+      ...imgPath('remodelaciones/remodelaciones-63-estructura-perfileria-galvanizada-oficina.jpg'),
       alt: 'Armado de perfilería metálica galvanizada para cerramiento de oficina interior',
       focusPos: '50% 50%',
     },
     after: {
-      ...imgPath('IMG-20261207-WA0035.jpg'),
+      ...imgPath('remodelaciones/remodelaciones-03-oficina-interior-construida-sistema-liviano.jpg'),
       alt: 'Módulo de oficina terminado en gypsum con pintura blanca, puerta y ventanas integradas',
       focusPos: '50% 50%',
     },
@@ -91,12 +91,12 @@ export const BEFORE_AFTER_PAIRS = [
     description:
       'Acondicionamiento de superficie, tendido de membrana geotextil de drenaje y ajuste perimetral limpio en área exterior.',
     before: {
-      ...imgPath('IMG-20261207-WA0056.jpg'),
+      ...imgPath('pisos/pisos-11-instalacion-membrana-geotextil-patio.jpg'),
       alt: 'Colocación y fijación de membrana base geotextil sobre piso de patio residencial',
       focusPos: '50% 55%',
     },
     after: {
-      ...imgPath('IMG-20261207-WA0053.jpg'),
+      ...imgPath('pisos/pisos-01-renovacion-patio-zacate-sintetico.jpg'),
       alt: 'Patio residencial renovado con zacate sintético nivelado y ajuste limpio en desagüe y muros',
       focusPos: '50% 55%',
     },
@@ -108,11 +108,11 @@ export const BEFORE_AFTER_PAIRS = [
     description:
       'Reparación de humedad y resane completo de paredes exteriores con cambio integral de color y acabado uniforme.',
     before: {
-      ...imgPath('IMG-20261126-WA0109.jpg'),
+      ...imgPath('pintura/pintura-12-estado-inicial-vivienda-previo-a-pintura.jpg'),
       alt: 'Estado anterior de fachada residencial verde con parches de masilla y desgaste',
     },
     after: {
-      ...imgPath('IMG-20261126-WA0073.jpg'),
+      ...imgPath('pintura/pintura-01-renovacion-integral-fachada-residencial.jpg'),
       alt: 'Resultado final de fachada residencial pintada con acabado limpio y uniforme',
     },
   },
@@ -123,12 +123,12 @@ export const BEFORE_AFTER_PAIRS = [
     description:
       'Tratamiento de filtraciones en parte baja del muro, empastado de grietas y aplicación de pintura de alta cobertura.',
     before: {
-      ...imgPath('IMG-20261126-WA0107.jpg'),
+      ...imgPath('pintura/pintura-13-reparacion-humedad-pared-cochera.jpg'),
       alt: 'Estado previo de pared lateral con humedad inferior y parches de reparación',
       focusPos: '50% 42%',
     },
     after: {
-      ...imgPath('IMG-20261126-WA0101.jpg'),
+      ...imgPath('pintura/pintura-04-acabado-liso-muro-cochera-techada.jpg'),
       alt: 'Pared lateral completamente restaurada y pintada con acabado liso',
       focusPos: '50% 50%',
     },
@@ -140,12 +140,12 @@ export const BEFORE_AFTER_PAIRS = [
     description:
       'Acondicionamiento de murete perimetral, columnas y pintura de acabado exterior en acceso vehicular y peatonal.',
     before: {
-      ...imgPath('IMG-20261126-WA0111.jpg'),
+      ...imgPath('pintura/pintura-14-estado-previo-tapia-acceso-vehicular.jpg'),
       alt: 'Estado previo de tapia y portón frontal con pintura desgastada',
       focusPos: '50% 38%',
     },
     after: {
-      ...imgPath('IMG-20261126-WA0104.jpg'),
+      ...imgPath('pintura/pintura-03-pintura-tapia-perimetral-verjas.jpg'),
       alt: 'Tapia perimetral renovada con pintura nueva en armonía con la vivienda',
       focusPos: '50% 50%',
     },
@@ -157,11 +157,11 @@ export const BEFORE_AFTER_PAIRS = [
     description:
       'Preparación completa de muros exteriores, sellado de juntas y aplicación de acabado bicolor con realce de celosía.',
     before: {
-      ...imgPath('IMG-20261126-WA0051.jpg'),
+      ...imgPath('pintura/pintura-11-preparacion-fachada-previa-a-pintura.jpg'),
       alt: 'Pared exterior en proceso de resane y empastado previo a pintar',
     },
     after: {
-      ...imgPath('IMG-20261126-WA0049.jpg'),
+      ...imgPath('pintura/pintura-02-pintura-exterior-realce-celosia-arquitectonica.jpg'),
       alt: 'Fachada exterior terminada en azul profundo con celosía blanca contrastante',
     },
   },
@@ -172,11 +172,11 @@ export const BEFORE_AFTER_PAIRS = [
     description:
       'Montaje de perfilería metálica galvanizada bajo cubierta y revestimiento en tablilla machihembrada tono madera.',
     before: {
-      ...imgPath('IMG-20261126-WA0127.jpg'),
+      ...imgPath('remodelaciones/remodelaciones-21-perfileria-galvanizada-soporte-techo.jpg'),
       alt: 'Estructura metálica de soporte instalada bajo techo antes del cierre de cielorraso',
     },
     after: {
-      ...imgPath('IMG-20261126-WA0123.jpg'),
+      ...imgPath('remodelaciones/remodelaciones-05-cielorraso-decorativo-acabado-madera.jpg'),
       alt: 'Cielorraso terminado con acabado tipo madera y molduras perimetrales',
     },
   },
@@ -187,11 +187,11 @@ export const BEFORE_AFTER_PAIRS = [
     description:
       'Nivelación de terreno en patio lateral, colocación de malla electrosoldada y vaciado de losa de concreto con acabado antideslizante.',
     before: {
-      ...imgPath('IMG-20261126-WA0057.jpg'),
+      ...imgPath('pisos/pisos-07-preparacion-terreno-malla-electrosoldada.jpg'),
       alt: 'Terreno preparado con malla electrosoldada antes del vaciado del piso',
     },
     after: {
-      ...imgPath('IMG-20261126-WA0054.jpg'),
+      ...imgPath('pisos/pisos-04-losa-concreto-acabado-cepillado.jpg'),
       alt: 'Piso de concreto recién conformado, nivelado y texturizado en área lateral',
     },
   },
@@ -202,12 +202,12 @@ export const BEFORE_AFTER_PAIRS = [
     description:
       'Alineación con regla guía, colocación de enchape decorativo tipo piedra y pintura superior en acabado mate.',
     before: {
-      ...imgPath('IMG-20261126-WA0143.jpg'),
+      ...imgPath('remodelaciones/remodelaciones-14-inicio-enchape-pano-preparado.jpg'),
       alt: 'Aplicación inicial de mortero adhesivo y primeras piezas de revestimiento en muro',
       focusPos: '50% 78%',
     },
     after: {
-      ...imgPath('IMG-20261126-WA0135.jpg'),
+      ...imgPath('remodelaciones/remodelaciones-09-zocalo-revestimiento-piedra-pintura.jpg'),
       alt: 'Muro terminado con zócalo completo de revestimiento tipo piedra y pintura uniforme',
       focusPos: '50% 68%',
     },
@@ -219,12 +219,12 @@ export const BEFORE_AFTER_PAIRS = [
     description:
       'Fabricación de estructura metálica elevada e instalación de cubierta con láminas translúcidas para paso de luz cenital.',
     before: {
-      ...imgPath('IMG-20261126-WA0065.jpg'),
+      ...imgPath('remodelaciones/remodelaciones-26-armado-estructura-metalica-patio.jpg'),
       alt: 'Estructura metálica de techo en montaje sobre patio interno',
       focusPos: '50% 56%',
     },
     after: {
-      ...imgPath('IMG-20261119-WA0028.jpg'),
+      ...imgPath('remodelaciones/remodelaciones-22-techado-interior-patio-paso-luz.jpg'),
       alt: 'Cubierta instalada vista desde el interior con paneles de iluminación natural',
       focusPos: '50% 56%',
     },
@@ -244,7 +244,7 @@ const RAW_GALLERY_ITEMS = [
   // --- DESTACADOS / ACABADOS FINALES ---
   {
     id: 'proj-54',
-    file: 'IMG-20261207-WA0015.jpg',
+    file: 'remodelaciones/remodelaciones-01-remodelacion-integral-sala-reuniones-corporativa.jpg',
     title: 'Remodelación integral de sala de reuniones corporativa',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -255,7 +255,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-55',
-    file: 'IMG-20261126-WA0121.jpg',
+    file: 'remodelaciones/remodelaciones-02-muro-interior-revestimiento-piedra-laja-clara.jpg',
     title: 'Muro interior en revestimiento piedra laja clara',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -266,7 +266,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-56',
-    file: 'IMG-20261207-WA0035.jpg',
+    file: 'remodelaciones/remodelaciones-03-oficina-interior-construida-sistema-liviano.jpg',
     title: 'Oficina interior construida en sistema liviano',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'pintura', 'despues'],
@@ -277,7 +277,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-57',
-    file: 'IMG-20261207-WA0053.jpg',
+    file: 'pisos/pisos-01-renovacion-patio-zacate-sintetico.jpg',
     title: 'Renovación de patio con zacate sintético',
     category: 'pisos',
     tags: ['pisos', 'remodelaciones', 'despues'],
@@ -288,7 +288,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-58',
-    file: 'IMG-20261207-WA0019.jpg',
+    file: 'remodelaciones/remodelaciones-04-cielorraso-curvo-e-iluminacion-lineal-led.jpg',
     title: 'Cielorraso curvo e iluminación lineal LED',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'pintura', 'despues'],
@@ -299,7 +299,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-01',
-    file: 'IMG-20261126-WA0123.jpg',
+    file: 'remodelaciones/remodelaciones-05-cielorraso-decorativo-acabado-madera.jpg',
     title: 'Cielorraso decorativo acabado madera',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -310,7 +310,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-02',
-    file: 'IMG-20261126-WA0114.jpg',
+    file: 'pisos/pisos-02-instalacion-piso-ceramico-gran-formato.jpg',
     title: 'Instalación de piso cerámico de gran formato',
     category: 'pisos',
     tags: ['pisos'],
@@ -321,7 +321,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-03',
-    file: 'IMG-20261126-WA0073.jpg',
+    file: 'pintura/pintura-01-renovacion-integral-fachada-residencial.jpg',
     title: 'Renovación integral de fachada residencial',
     category: 'pintura',
     tags: ['pintura', 'despues'],
@@ -332,7 +332,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-04',
-    file: 'IMG-20261126-WA0132.jpg',
+    file: 'remodelaciones/remodelaciones-06-enchape-decorativo-pared-piso-ceramico.jpg',
     title: 'Enchape decorativo de pared y piso cerámico',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'pisos', 'despues'],
@@ -343,7 +343,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-05',
-    file: 'IMG-20261126-WA0060.jpg',
+    file: 'remodelaciones/remodelaciones-07-cubierta-metalica-tragaluces-cenitales.jpg',
     title: 'Cubierta metálica con tragaluces cenitales',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -354,7 +354,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-06',
-    file: 'IMG-20261126-WA0049.jpg',
+    file: 'pintura/pintura-02-pintura-exterior-realce-celosia-arquitectonica.jpg',
     title: 'Pintura exterior y realce de celosía arquitectónica',
     category: 'pintura',
     tags: ['pintura', 'despues'],
@@ -365,7 +365,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-07',
-    file: 'IMG-20261126-WA0068.jpg',
+    file: 'remodelaciones/remodelaciones-08-porton-corredizo-marco-estructural-acceso.jpg',
     title: 'Portón corredizo y marco estructural de acceso',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -376,7 +376,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-08',
-    file: 'IMG-20261126-WA0104.jpg',
+    file: 'pintura/pintura-03-pintura-tapia-perimetral-verjas.jpg',
     title: 'Pintura de tapia perimetral y verjas',
     category: 'pintura',
     tags: ['pintura', 'despues'],
@@ -389,7 +389,7 @@ const RAW_GALLERY_ITEMS = [
   // --- PISOS Y LOSAS ---
   {
     id: 'proj-09',
-    file: 'IMG-20261126-WA0112.jpg',
+    file: 'pisos/pisos-03-alineacion-nivelacion-porcelanato.jpg',
     title: 'Alineación y nivelación de porcelanato',
     category: 'pisos',
     tags: ['pisos'],
@@ -399,7 +399,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-10',
-    file: 'IMG-20261126-WA0054.jpg',
+    file: 'pisos/pisos-04-losa-concreto-acabado-cepillado.jpg',
     title: 'Losa de concreto con acabado cepillado',
     category: 'pisos',
     tags: ['pisos', 'despues'],
@@ -409,7 +409,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-11',
-    file: 'IMG-20261126-WA0055.jpg',
+    file: 'pisos/pisos-05-colado-secciones-piso-exterior.jpg',
     title: 'Colado por secciones en piso exterior',
     category: 'pisos',
     tags: ['pisos', 'antes'],
@@ -419,7 +419,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-12',
-    file: 'IMG-20261126-WA0056.jpg',
+    file: 'pisos/pisos-06-prevista-sanitaria-armado-contrapiso.jpg',
     title: 'Prevista sanitaria y armado para contrapiso',
     category: 'pisos',
     tags: ['pisos', 'antes'],
@@ -429,7 +429,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-13',
-    file: 'IMG-20261126-WA0057.jpg',
+    file: 'pisos/pisos-07-preparacion-terreno-malla-electrosoldada.jpg',
     title: 'Preparación de terreno y malla electrosoldada',
     category: 'pisos',
     tags: ['pisos', 'antes'],
@@ -439,7 +439,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-14',
-    file: 'IMG-20261126-WA0058.jpg',
+    file: 'pisos/pisos-08-nivelacion-alrededor-caja-registro.jpg',
     title: 'Nivelación alrededor de caja de registro',
     category: 'pisos',
     tags: ['pisos', 'antes'],
@@ -451,7 +451,7 @@ const RAW_GALLERY_ITEMS = [
   // --- PINTURA Y RESTAURACIÓN DE SUPERFICIES ---
   {
     id: 'proj-15',
-    file: 'IMG-20261126-WA0101.jpg',
+    file: 'pintura/pintura-04-acabado-liso-muro-cochera-techada.jpg',
     title: 'Acabado liso en muro de cochera techada',
     category: 'pintura',
     tags: ['pintura', 'despues'],
@@ -461,7 +461,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-16',
-    file: 'IMG-20261126-WA0099.jpg',
+    file: 'pintura/pintura-05-recubrimiento-anticorrosivo-pintura-cubierta.jpg',
     title: 'Recubrimiento anticorrosivo y pintura de cubierta',
     category: 'pintura',
     tags: ['pintura', 'despues'],
@@ -471,7 +471,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-17',
-    file: 'IMG-20261126-WA0097.jpg',
+    file: 'pintura/pintura-06-estado-previo-cubierta-desgastada.jpg',
     title: 'Estado previo de cubierta desgastada',
     category: 'pintura',
     tags: ['pintura', 'antes'],
@@ -481,7 +481,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-18',
-    file: 'IMG-20261126-WA0048.jpg',
+    file: 'pintura/pintura-07-acabado-fachada-puerta-alero.jpg',
     title: 'Acabado de fachada, puerta y alero',
     category: 'pintura',
     tags: ['pintura', 'despues'],
@@ -491,7 +491,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-19',
-    file: 'IMG-20261126-WA0050.jpg',
+    file: 'pintura/pintura-08-terminacion-pintura-alrededor-ventanal.jpg',
     title: 'Terminación de pintura alrededor de ventanal',
     category: 'pintura',
     tags: ['pintura', 'despues'],
@@ -501,7 +501,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-20',
-    file: 'IMG-20261126-WA0053.jpg',
+    file: 'pintura/pintura-09-resane-empastado-perimetral-ventana.jpg',
     title: 'Resane y empastado perimetral de ventana',
     category: 'pintura',
     tags: ['pintura', 'antes'],
@@ -511,7 +511,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-21',
-    file: 'IMG-20261126-WA0052.jpg',
+    file: 'pintura/pintura-10-sellado-preparacion-pano-exterior.jpg',
     title: 'Sellado y preparación de paño exterior',
     category: 'pintura',
     tags: ['pintura', 'antes'],
@@ -521,7 +521,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-22',
-    file: 'IMG-20261126-WA0051.jpg',
+    file: 'pintura/pintura-11-preparacion-fachada-previa-a-pintura.jpg',
     title: 'Preparación de fachada previa a pintura',
     category: 'pintura',
     tags: ['pintura', 'antes'],
@@ -531,7 +531,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-23',
-    file: 'IMG-20261126-WA0109.jpg',
+    file: 'pintura/pintura-12-estado-inicial-vivienda-previo-a-pintura.jpg',
     title: 'Estado inicial de vivienda previo a pintura',
     category: 'pintura',
     tags: ['pintura', 'antes'],
@@ -541,7 +541,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-24',
-    file: 'IMG-20261126-WA0107.jpg',
+    file: 'pintura/pintura-13-reparacion-humedad-pared-cochera.jpg',
     title: 'Reparación de humedad en pared de cochera',
     category: 'pintura',
     tags: ['pintura', 'antes'],
@@ -551,7 +551,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-25',
-    file: 'IMG-20261126-WA0111.jpg',
+    file: 'pintura/pintura-14-estado-previo-tapia-acceso-vehicular.jpg',
     title: 'Estado previo de tapia y acceso vehicular',
     category: 'pintura',
     tags: ['pintura', 'antes'],
@@ -563,7 +563,7 @@ const RAW_GALLERY_ITEMS = [
   // --- REMODELACIONES GENERALES, ENCHAPES, LIVIANO Y ESTRUCTURAS ---
   {
     id: 'proj-26',
-    file: 'IMG-20261126-WA0135.jpg',
+    file: 'remodelaciones/remodelaciones-09-zocalo-revestimiento-piedra-pintura.jpg',
     title: 'Zócalo en revestimiento piedra y pintura',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -573,7 +573,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-27',
-    file: 'IMG-20261126-WA0137.jpg',
+    file: 'remodelaciones/remodelaciones-10-remate-columnas-enchape-decorativo.jpg',
     title: 'Remate de columnas y enchape decorativo',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -583,7 +583,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-28',
-    file: 'IMG-20261126-WA0140.jpg',
+    file: 'remodelaciones/remodelaciones-11-masillado-muro-enchape-instalado.jpg',
     title: 'Masillado de muro sobre enchape instalado',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -593,7 +593,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-29',
-    file: 'IMG-20261126-WA0144.jpg',
+    file: 'remodelaciones/remodelaciones-12-nivelacion-regla-enchape-pared.jpg',
     title: 'Nivelación con regla para enchape de pared',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -603,7 +603,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-30',
-    file: 'IMG-20261126-WA0146.jpg',
+    file: 'remodelaciones/remodelaciones-13-aplicacion-mortero-pegado-fachaleta.jpg',
     title: 'Aplicación de mortero y pegado de fachaleta',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -613,7 +613,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-31',
-    file: 'IMG-20261126-WA0143.jpg',
+    file: 'remodelaciones/remodelaciones-14-inicio-enchape-pano-preparado.jpg',
     title: 'Inicio de enchape sobre paño preparado',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -623,7 +623,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-32',
-    file: 'IMG-20261126-WA0116.jpg',
+    file: 'remodelaciones/remodelaciones-15-levantamiento-paredes-sistema-liviano.jpg',
     title: 'Levantamiento de paredes en sistema liviano',
     category: 'remodelaciones',
     tags: ['remodelaciones'],
@@ -633,7 +633,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-33',
-    file: 'IMG-20261126-WA0036.jpg',
+    file: 'remodelaciones/remodelaciones-16-cielorraso-tablilla-pvc-alto-brillo.jpg',
     title: 'Cielorraso en tablilla PVC de alto brillo',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -643,7 +643,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-34',
-    file: 'IMG-20261126-WA0037.jpg',
+    file: 'remodelaciones/remodelaciones-17-acabado-cornisa-ajuste-perimetral-pvc.jpg',
     title: 'Acabado de cornisa y ajuste perimetral en PVC',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -653,7 +653,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-35',
-    file: 'IMG-20261126-WA0038.jpg',
+    file: 'remodelaciones/remodelaciones-18-adaptacion-limpia-cielorraso-bajantes.jpg',
     title: 'Adaptación limpia de cielorraso en bajantes',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -663,7 +663,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-36',
-    file: 'IMG-20261126-WA0035.jpg',
+    file: 'remodelaciones/remodelaciones-19-encamisado-metalico-cielorraso-cochera.jpg',
     title: 'Encamisado metálico para cielorraso en cochera',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -673,7 +673,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-37',
-    file: 'IMG-20261126-WA0131.jpg',
+    file: 'remodelaciones/remodelaciones-20-montaje-progresivo-tablilla-machihembrada.jpg',
     title: 'Montaje progresivo de tablilla machihembrada',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -683,7 +683,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-38',
-    file: 'IMG-20261126-WA0127.jpg',
+    file: 'remodelaciones/remodelaciones-21-perfileria-galvanizada-soporte-techo.jpg',
     title: 'Perfilería galvanizada de soporte en techo',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -693,7 +693,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-39',
-    file: 'IMG-20261119-WA0028.jpg',
+    file: 'remodelaciones/remodelaciones-22-techado-interior-patio-paso-luz.jpg',
     title: 'Techado interior de patio con paso de luz',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -703,7 +703,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-40',
-    file: 'IMG-20261126-WA0059.jpg',
+    file: 'remodelaciones/remodelaciones-23-cubierta-esmaltada-e-integracion-tragaluces.jpg',
     title: 'Cubierta esmaltada e integración de tragaluces',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -713,7 +713,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-41',
-    file: 'IMG-20261126-WA0064.jpg',
+    file: 'remodelaciones/remodelaciones-24-acabado-superior-ampliacion-cubierta.jpg',
     title: 'Acabado superior de ampliación de cubierta',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -723,7 +723,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-42',
-    file: 'IMG-20261119-WA0027.jpg',
+    file: 'remodelaciones/remodelaciones-25-instalacion-laminas-estructura-nueva.jpg',
     title: 'Instalación de láminas sobre estructura nueva',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -733,7 +733,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-43',
-    file: 'IMG-20261126-WA0065.jpg',
+    file: 'remodelaciones/remodelaciones-26-armado-estructura-metalica-patio.jpg',
     title: 'Armado de estructura metálica en patio',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -743,7 +743,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-44',
-    file: 'IMG-20261126-WA0063.jpg',
+    file: 'remodelaciones/remodelaciones-27-area-patio-previa-techado-estructural.jpg',
     title: 'Área de patio previa al techado estructural',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -753,7 +753,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-45',
-    file: 'IMG-20261126-WA0041.jpg',
+    file: 'remodelaciones/remodelaciones-28-renovacion-completa-cubierta-residencial.jpg',
     title: 'Renovación completa de cubierta residencial',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -763,7 +763,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-46',
-    file: 'IMG-20261126-WA0040.jpg',
+    file: 'remodelaciones/remodelaciones-29-sustitucion-laminas-botaguas-techo.jpg',
     title: 'Sustitución de láminas y botaguas en techo',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -773,7 +773,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-47',
-    file: 'IMG-20261126-WA0043.jpg',
+    file: 'remodelaciones/remodelaciones-30-refuerzo-perfileria-metalica-cubierta.jpg',
     title: 'Refuerzo con perfilería metálica en cubierta',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -783,7 +783,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-48',
-    file: 'IMG-20261126-WA0042.jpg',
+    file: 'remodelaciones/remodelaciones-31-desmontaje-techo-antiguo-renovacion.jpg',
     title: 'Desmontaje de techo antiguo para renovación',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -793,7 +793,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-49',
-    file: 'IMG-20261126-WA0147.jpg',
+    file: 'remodelaciones/remodelaciones-32-portico-reticulado-cerramiento-industrial.jpg',
     title: 'Pórtico reticulado y cerramiento industrial',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -803,7 +803,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-50',
-    file: 'IMG-20261126-WA0150.jpg',
+    file: 'remodelaciones/remodelaciones-33-izaje-montaje-cercha-principal.jpg',
     title: 'Izaje y montaje de cercha principal',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -813,7 +813,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-51',
-    file: 'IMG-20261126-WA0152.jpg',
+    file: 'remodelaciones/remodelaciones-34-soldadura-fabricacion-estructura-metalica.jpg',
     title: 'Soldadura y fabricación de estructura metálica',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -823,7 +823,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-52',
-    file: 'IMG-20261126-WA0155.jpg',
+    file: 'remodelaciones/remodelaciones-35-acabado-ajuste-hojas-porton.jpg',
     title: 'Acabado y ajuste de hojas para portón',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -833,7 +833,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-53',
-    file: 'IMG-20261126-WA0165.jpg',
+    file: 'remodelaciones/remodelaciones-36-armado-a-escuadra-bastidores-metalicos.jpg',
     title: 'Armado a escuadra de bastidores metálicos',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -845,7 +845,7 @@ const RAW_GALLERY_ITEMS = [
   // --- NUEVOS TRABAJOS: REMODELACIÓN CORPORATIVA Y CENEFAS EN GYPSUM ---
   {
     id: 'proj-59',
-    file: 'IMG-20261207-WA0023.jpg',
+    file: 'remodelaciones/remodelaciones-37-sala-juntas-panoramica-cenefa-acustica.jpg',
     title: 'Sala de juntas panorámica con cenefa acústica',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -855,7 +855,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-60',
-    file: 'IMG-20261207-WA0012.jpg',
+    file: 'remodelaciones/remodelaciones-38-area-ejecutiva-reuniones-e-iluminacion-calida.jpg',
     title: 'Área ejecutiva de reuniones e iluminación cálida',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'pintura', 'despues'],
@@ -865,7 +865,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-61',
-    file: 'IMG-20261207-WA0014.jpg',
+    file: 'remodelaciones/remodelaciones-39-integracion-cerramientos-vidrio-cielo-curvo.jpg',
     title: 'Integración de cerramientos de vidrio y cielo curvo',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -875,7 +875,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-62',
-    file: 'IMG-20261207-WA0026.jpg',
+    file: 'remodelaciones/remodelaciones-40-acabado-sala-ejecutiva-perfileria-acceso.jpg',
     title: 'Acabado de sala ejecutiva y perfilería de acceso',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'pintura', 'despues'],
@@ -885,7 +885,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-63',
-    file: 'IMG-20261207-WA0068.jpg',
+    file: 'remodelaciones/remodelaciones-41-terminacion-integral-sala-videoconferencia.jpg',
     title: 'Terminación integral en sala de videoconferencia',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -895,7 +895,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-64',
-    file: 'IMG-20261207-WA0029.jpg',
+    file: 'remodelaciones/remodelaciones-42-cabina-privada-difusor-lineal-e-iluminacion.jpg',
     title: 'Cabina privada con difusor lineal e iluminación',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -905,7 +905,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-65',
-    file: 'IMG-20261207-WA0066.jpg',
+    file: 'remodelaciones/remodelaciones-43-acabado-mural-decorativo-montaje-sala-lounge.jpg',
     title: 'Acabado mural decorativo y montaje en sala lounge',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -915,7 +915,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-66',
-    file: 'IMG-20261207-WA0067.jpg',
+    file: 'remodelaciones/remodelaciones-44-zona-espera-ejecutiva-junto-a-fachada-vidrio.jpg',
     title: 'Zona de espera ejecutiva junto a fachada de vidrio',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -925,7 +925,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-67',
-    file: 'IMG-20261126-WA0084.jpg',
+    file: 'remodelaciones/remodelaciones-45-prueba-iluminacion-bandeja-curva-gypsum.jpg',
     title: 'Prueba de iluminación en bandeja curva de gypsum',
     category: 'remodelaciones',
     tags: ['remodelaciones'],
@@ -935,7 +935,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-68',
-    file: 'IMG-20261126-WA0100.jpg',
+    file: 'remodelaciones/remodelaciones-46-integracion-perfil-led-lineal-cenefa-curva.jpg',
     title: 'Integración de perfil LED lineal en cenefa curva',
     category: 'remodelaciones',
     tags: ['remodelaciones'],
@@ -945,7 +945,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-69',
-    file: 'IMG-20261207-WA0021.jpg',
+    file: 'pintura/pintura-15-encajonado-afinado-columna-estructural.jpg',
     title: 'Encajonado y afinado de columna estructural',
     category: 'pintura',
     tags: ['pintura', 'remodelaciones', 'despues'],
@@ -955,7 +955,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-70',
-    file: 'IMG-20261207-WA0022.jpg',
+    file: 'remodelaciones/remodelaciones-47-sellado-juntas-cajon-curvo-suspendido.jpg',
     title: 'Sellado de juntas en cajón curvo suspendido',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -965,7 +965,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-71',
-    file: 'IMG-20261126-WA0075.jpg',
+    file: 'remodelaciones/remodelaciones-48-armado-perfileria-radial-cenefa-curva.jpg',
     title: 'Armado de perfilería radial para cenefa curva',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -975,7 +975,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-72',
-    file: 'IMG-20261126-WA0151.jpg',
+    file: 'remodelaciones/remodelaciones-49-estructura-colgante-bandeja-arquitectonica.jpg',
     title: 'Estructura colgante para bandeja arquitectónica',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -985,7 +985,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-73',
-    file: 'IMG-20261126-WA0139.jpg',
+    file: 'remodelaciones/remodelaciones-50-forro-nivelacion-isla-suspendida-gypsum.jpg',
     title: 'Forro y nivelación de isla suspendida en gypsum',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -995,7 +995,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-74',
-    file: 'IMG-20261126-WA0077.jpg',
+    file: 'remodelaciones/remodelaciones-51-trazado-geometrico-bandeja-triangular-curva.jpg',
     title: 'Trazado geométrico de bandeja triangular curva',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -1005,7 +1005,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-75',
-    file: 'IMG-20261126-WA0122.jpg',
+    file: 'remodelaciones/remodelaciones-52-cerramiento-gypsum-tratamiento-juntas.jpg',
     title: 'Cerramiento en gypsum y tratamiento de juntas',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -1015,7 +1015,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-76',
-    file: 'IMG-20261207-WA0028.jpg',
+    file: 'remodelaciones/remodelaciones-53-instalacion-cielo-modular-acustico.jpg',
     title: 'Instalación de cielo modular acústico',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -1025,7 +1025,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-77',
-    file: 'IMG-20261126-WA0072.jpg',
+    file: 'remodelaciones/remodelaciones-54-suspension-metalica-primaria-bajo-ducteria.jpg',
     title: 'Suspensión metálica primaria bajo ductería',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -1037,7 +1037,7 @@ const RAW_GALLERY_ITEMS = [
   // --- NUEVOS TRABAJOS: ENCHAPE EN PIEDRA, DIVISIONES LIVIANAS Y ZACATE SINTÉTICO ---
   {
     id: 'proj-78',
-    file: 'IMG-20261126-WA0117.jpg',
+    file: 'remodelaciones/remodelaciones-55-pared-interior-revestida-piedra-texturizada.jpg',
     title: 'Pared interior revestida en piedra texturizada',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -1047,7 +1047,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-79',
-    file: 'IMG-20261207-WA0041.jpg',
+    file: 'remodelaciones/remodelaciones-56-avance-enchape-decorativo-desde-nivel-guia.jpg',
     title: 'Avance de enchape decorativo desde nivel guía',
     category: 'remodelaciones',
     tags: ['remodelaciones'],
@@ -1057,7 +1057,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-80',
-    file: 'IMG-20261126-WA0130.jpg',
+    file: 'remodelaciones/remodelaciones-57-colocacion-primera-pieza-mortero-dentado.jpg',
     title: 'Colocación de primera pieza con mortero dentado',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -1067,7 +1067,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-81',
-    file: 'IMG-20261126-WA0136.jpg',
+    file: 'remodelaciones/remodelaciones-58-preparacion-repello-base-revestimiento.jpg',
     title: 'Preparación y repello base para revestimiento',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -1077,7 +1077,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-82',
-    file: 'IMG-20261207-WA0046.jpg',
+    file: 'remodelaciones/remodelaciones-59-modulo-supervision-terminado-planta.jpg',
     title: 'Módulo de supervisión terminado en planta',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'pintura', 'despues'],
@@ -1087,7 +1087,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-83',
-    file: 'IMG-20261207-WA0042.jpg',
+    file: 'remodelaciones/remodelaciones-60-instalacion-ventaneria-fija-vano-puerta.jpg',
     title: 'Instalación de ventanería fija y vano de puerta',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -1097,7 +1097,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-84',
-    file: 'IMG-20261207-WA0040.jpg',
+    file: 'remodelaciones/remodelaciones-61-interior-oficina-cielo-suspendido-e-iluminacion.jpg',
     title: 'Interior de oficina con cielo suspendido e iluminación',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'pintura', 'despues'],
@@ -1107,7 +1107,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-85',
-    file: 'IMG-20261207-WA0038.jpg',
+    file: 'remodelaciones/remodelaciones-62-forro-laminas-escuadra-vanos-cabina.jpg',
     title: 'Forro de láminas y escuadra de vanos en cabina',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -1117,7 +1117,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-86',
-    file: 'IMG-20261207-WA0049.jpg',
+    file: 'remodelaciones/remodelaciones-63-estructura-perfileria-galvanizada-oficina.jpg',
     title: 'Estructura en perfilería galvanizada para oficina',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -1127,7 +1127,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-87',
-    file: 'IMG-20261207-WA0036.jpg',
+    file: 'remodelaciones/remodelaciones-64-area-previa-levantamiento-modulo-interior.jpg',
     title: 'Área previa al levantamiento de módulo interior',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -1137,7 +1137,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-88',
-    file: 'IMG-20261207-WA0034.jpg',
+    file: 'remodelaciones/remodelaciones-65-division-interior-piso-laminado-cielo-pvc.jpg',
     title: 'División interior, piso laminado y cielo PVC',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'pisos', 'pintura', 'despues'],
@@ -1147,7 +1147,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-89',
-    file: 'IMG-20261207-WA0044.jpg',
+    file: 'remodelaciones/remodelaciones-66-instalacion-puerta-acabado-tabique-nuevo.jpg',
     title: 'Instalación de puerta y acabado en tabique nuevo',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'pintura', 'despues'],
@@ -1157,7 +1157,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-90',
-    file: 'IMG-20261207-WA0050.jpg',
+    file: 'remodelaciones/remodelaciones-67-tabique-divisorio-visor-superior-madera.jpg',
     title: 'Tabique divisorio con visor superior en madera',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'despues'],
@@ -1167,7 +1167,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-91',
-    file: 'IMG-20261207-WA0047.jpg',
+    file: 'remodelaciones/remodelaciones-68-empastado-juntas-montaje-puerta-habitacion.jpg',
     title: 'Empastado de juntas y montaje de puerta en habitación',
     category: 'remodelaciones',
     tags: ['remodelaciones'],
@@ -1177,7 +1177,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-92',
-    file: 'IMG-20261207-WA0043.jpg',
+    file: 'remodelaciones/remodelaciones-69-levantamiento-cuarto-adicional-sala.jpg',
     title: 'Levantamiento de cuarto adicional en sala',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -1187,7 +1187,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-93',
-    file: 'IMG-20261207-WA0039.jpg',
+    file: 'remodelaciones/remodelaciones-70-trazado-perfileria-nueva-division-residencial.jpg',
     title: 'Trazado y perfilería para nueva división residencial',
     category: 'remodelaciones',
     tags: ['remodelaciones', 'antes'],
@@ -1197,7 +1197,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-94',
-    file: 'IMG-20261207-WA0051.jpg',
+    file: 'pisos/pisos-09-patio-residencial-terminado-zacate-sintetico.jpg',
     title: 'Patio residencial terminado con zacate sintético',
     category: 'pisos',
     tags: ['pisos', 'remodelaciones', 'despues'],
@@ -1207,7 +1207,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-95',
-    file: 'IMG-20261207-WA0055.jpg',
+    file: 'pisos/pisos-10-despliegue-ajuste-rollos-zacate-sintetico.jpg',
     title: 'Despliegue y ajuste de rollos de zacate sintético',
     category: 'pisos',
     tags: ['pisos'],
@@ -1217,7 +1217,7 @@ const RAW_GALLERY_ITEMS = [
   },
   {
     id: 'proj-96',
-    file: 'IMG-20261207-WA0056.jpg',
+    file: 'pisos/pisos-11-instalacion-membrana-geotextil-patio.jpg',
     title: 'Instalación de membrana geotextil en patio',
     category: 'pisos',
     tags: ['pisos', 'antes'],
@@ -1239,36 +1239,36 @@ export const GALLERY_ITEMS = RAW_GALLERY_ITEMS.map((item) => ({
 export const PROJECT_VIDEOS = [
   {
     id: 'vid-04',
-    src: `${ORIG}/VID-20261209-WA0000.mp4`,
-    poster: `${THUMB}/IMG-20261207-WA0015.jpg`,
+    src: `${ORIG}/videos/recorrido-01-sala-corporativa-cenefa-curva.mp4`,
+    poster: `${THUMB}/remodelaciones/remodelaciones-01-remodelacion-integral-sala-reuniones-corporativa.jpg`,
     title: 'Recorrido por sala corporativa y cenefa curva',
     subtitle: 'Acabados en gypsum, tratamiento acústico e iluminación',
   },
   {
     id: 'vid-01',
-    src: `${ORIG}/VID-20261126-WA0045.mp4`,
-    poster: `${THUMB}/IMG-20261126-WA0123.jpg`,
+    src: `${ORIG}/videos/recorrido-02-cielorraso-iluminacion-empotrada.mp4`,
+    poster: `${THUMB}/remodelaciones/remodelaciones-05-cielorraso-decorativo-acabado-madera.jpg`,
     title: 'Acabado en cielorraso e iluminación empotrada',
     subtitle: 'Revestimiento interior tono madera con luminarias LED',
   },
   {
     id: 'vid-02',
-    src: `${ORIG}/VID-20261126-WA0039.mp4`,
-    poster: `${THUMB}/IMG-20261126-WA0036.jpg`,
+    src: `${ORIG}/videos/recorrido-03-cielorraso-pvc-cochera.mp4`,
+    poster: `${THUMB}/remodelaciones/remodelaciones-16-cielorraso-tablilla-pvc-alto-brillo.jpg`,
     title: 'Instalación de cielorraso PVC en cochera',
     subtitle: 'Superficie continua de alto brillo y fácil mantenimiento',
   },
   {
     id: 'vid-03',
-    src: `${ORIG}/VID-20261126-WA0124.mp4`,
-    poster: `${THUMB}/IMG-20261126-WA0131.jpg`,
+    src: `${ORIG}/videos/recorrido-04-cielorraso-machihembrado-sala.mp4`,
+    poster: `${THUMB}/remodelaciones/remodelaciones-20-montaje-progresivo-tablilla-machihembrada.jpg`,
     title: 'Terminación de cielorraso machihembrado en sala',
     subtitle: 'Molduras perimetrales y alineación continua de tablilla',
   },
   {
     id: 'vid-05',
-    src: `${ORIG}/VID-20261207-WA0058.mp4`,
-    poster: `${THUMB}/IMG-20261207-WA0053.jpg`,
+    src: `${ORIG}/videos/recorrido-05-zacate-sintetico-patio.mp4`,
+    poster: `${THUMB}/pisos/pisos-01-renovacion-patio-zacate-sintetico.jpg`,
     title: 'Acabado de zacate sintético en patio interior',
     subtitle: 'Ajuste perimetral limpio y drenaje integrado',
   },

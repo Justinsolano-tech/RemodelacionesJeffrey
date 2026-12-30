@@ -64,27 +64,27 @@ export const SITE_CONFIG = Object.freeze({
   // Escenas reales para el selector interactivo de la portada (Hero)
   heroSlides: Object.freeze([
     Object.freeze({
-      file: 'IMG-20261126-WA0123.jpg',
+      file: 'remodelaciones/remodelaciones-05-cielorraso-decorativo-acabado-madera.jpg',
       caption: 'Cielorraso acabado madera',
       thumbAlt: 'Miniatura de cielorraso madera',
       heroAlt:
         'Trabajo real de remodelación interior y cielorraso machihembrado por Remodelaciones Jeffrey',
     }),
     Object.freeze({
-      file: 'IMG-20261207-WA0015.jpg',
+      file: 'remodelaciones/remodelaciones-01-remodelacion-integral-sala-reuniones-corporativa.jpg',
       caption: 'Remodelación de oficinas y gypsum',
       thumbAlt: 'Miniatura de sala corporativa remodelada',
       heroAlt:
         'Remodelación de sala corporativa con cenefa curva en gypsum, cielo acústico e iluminación LED',
     }),
     Object.freeze({
-      file: 'IMG-20261126-WA0114.jpg',
+      file: 'pisos/pisos-02-instalacion-piso-ceramico-gran-formato.jpg',
       caption: 'Instalación nivelada de pisos',
       thumbAlt: 'Miniatura de instalación de piso',
       heroAlt: 'Instalación nivelada de piso cerámico de gran formato por Remodelaciones Jeffrey',
     }),
     Object.freeze({
-      file: 'IMG-20261126-WA0073.jpg',
+      file: 'pintura/pintura-01-renovacion-integral-fachada-residencial.jpg',
       caption: 'Renovación de pintura exterior',
       thumbAlt: 'Miniatura de fachada pintada',
       heroAlt: 'Renovación integral de pintura exterior en fachada residencial',
@@ -101,7 +101,7 @@ export const SITE_CONFIG = Object.freeze({
       formOptionLabel: 'Remodelaciones generales',
       description:
         'Renovación integral de espacios residenciales y comerciales, techos, cielorrasos, cerramientos, estructuras y mejoras constructivas con acabados limpios.',
-      image: 'IMG-20261126-WA0123.jpg',
+      image: 'remodelaciones/remodelaciones-05-cielorraso-decorativo-acabado-madera.jpg',
       imageAlt:
         'Acabado de cielorraso machihembrado en remodelación interior por Remodelaciones Jeffrey',
       filterCategory: 'remodelaciones',
@@ -114,7 +114,7 @@ export const SITE_CONFIG = Object.freeze({
       formOptionLabel: 'Pintura',
       description:
         'Preparación profesional de superficies, resane de paredes, empastado y aplicación de pintura interior, exterior y en cubiertas con terminación uniforme.',
-      image: 'IMG-20261126-WA0073.jpg',
+      image: 'pintura/pintura-01-renovacion-integral-fachada-residencial.jpg',
       imageAlt: 'Fachada residencial renovada con trabajo profesional de pintura exterior',
       filterCategory: 'pintura',
     }),
@@ -126,7 +126,7 @@ export const SITE_CONFIG = Object.freeze({
       formOptionLabel: 'Instalación o renovación de pisos',
       description:
         'Instalación y renovación de pisos cerámicos y porcelanato con nivelación precisa, así como conformación de contrapisos y losas de concreto.',
-      image: 'IMG-20261126-WA0114.jpg',
+      image: 'pisos/pisos-02-instalacion-piso-ceramico-gran-formato.jpg',
       imageAlt:
         'Instalación nivelada de piso cerámico de gran formato con espaciadores de precisión',
       filterCategory: 'pisos',
@@ -139,7 +139,7 @@ export const SITE_CONFIG = Object.freeze({
       formOptionLabel: 'Remodelación de baño',
       description:
         'Remodelación de baños orientada a renovar enchapes, pisos, recubrimientos resistentes a la humedad y acabados funcionales adaptados a cada espacio.',
-      image: 'IMG-20261126-WA0132.jpg',
+      image: 'remodelaciones/remodelaciones-06-enchape-decorativo-pared-piso-ceramico.jpg',
       imageAlt: 'Trabajo de enchape cerámico en pared y acabado limpio de superficies',
       filterCategory: 'remodelaciones',
       badge: 'Cotización personalizada',
@@ -152,7 +152,7 @@ export const SITE_CONFIG = Object.freeze({
       formOptionLabel: 'Remodelación de cocina',
       description:
         'Transformación y mejora de áreas de cocina mediante renovación de pisos, enchapes de pared, cielorrasos, iluminación y acabados duraderos.',
-      image: 'IMG-20261126-WA0036.jpg',
+      image: 'remodelaciones/remodelaciones-16-cielorraso-tablilla-pvc-alto-brillo.jpg',
       imageAlt: 'Instalación de cielorraso en PVC de acabado brillante y fácil limpieza',
       filterCategory: 'remodelaciones',
       badge: 'Cotización personalizada',
