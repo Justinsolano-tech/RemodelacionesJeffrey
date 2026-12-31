@@ -237,11 +237,6 @@
 }
 
 .videos-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: end;
-  gap: 1rem;
   margin-bottom: 1.75rem;
 }
 
@@ -249,11 +244,6 @@
   font-family: var(--font-display);
   font-size: clamp(1.65rem, 3vw, 2.2rem);
   color: var(--charcoal-900);
-}
-
-.videos-note {
-  font-size: 0.9rem;
-  color: var(--gray-600);
 }
 
 .videos-grid {
