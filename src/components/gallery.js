@@ -1,14 +1,18 @@
-import { CATEGORY_DEFINITIONS, STAGE_DEFINITIONS } from '../data/config.js';
-import {
-  GALLERY_CATEGORIES,
-  GALLERY_ITEMS,
-  PROJECT_VIDEOS,
-} from '../data/projects.js';
-import { createEl } from '../utils/dom.js';
+import { CATEGORY_DEFINITIONS } from '../data/config.js';
+import { GALLERY_ITEMS, PROJECT_VIDEOS } from '../data/projects.js';
 import { createModalController } from '../utils/modal.js';
+import {
+  GALLERY_INITIAL_LIMIT,
+  buildGalleryFilterVNodes,
+  buildGalleryItemVNode,
+  buildVideoCardVNode,
+  computeBalancedGalleryLimit,
+  matchesGalleryFilter,
+} from '../utils/templates.js';
+import { vnodeToDom } from '../utils/vnode.js';
 import { openWhatsAppWithMessage } from './whatsapp.js';
 
-export const GALLERY_INITIAL_LIMIT = 18;
+export { GALLERY_INITIAL_LIMIT };
 
 /**
  * Inicializa o hidrata la galería filtrable accesible (`aria-pressed`),
@@ -30,142 +34,107 @@ export function initGallery() {
   let currentFilteredList = [...GALLERY_ITEMS];
   let activeLightboxIndex = 0;
 
-  function matchesFilter(item, categoryId) {
-    if (categoryId === 'todos') return true;
-    return item.category === categoryId || (item.tags && item.tags.includes(categoryId));
-  }
-
-  function getCountForCategory(categoryId) {
-    return GALLERY_ITEMS.filter((item) => matchesFilter(item, categoryId)).length;
-  }
-
   function renderFilters() {
-    const visibleCategories = GALLERY_CATEGORIES.filter((cat) => {
-      const count = getCountForCategory(cat.id);
-      return !(cat.hideIfEmpty && count === 0);
-    });
-
-    const buttons = visibleCategories.map((cat) => {
-      const count = getCountForCategory(cat.id);
-      const isActive = cat.id === activeCategory;
-      return createEl(
-        'button',
-        {
-          type: 'button',
-          'aria-pressed': String(isActive),
-          className: `filter-btn ${isActive ? 'is-active' : ''}`.trim(),
-          dataset: { filter: cat.id },
-        },
-        [
-          cat.label,
-          ' ',
-          createEl('span', {
-            className: 'filter-count',
-            text: `(${count})`,
-          }),
-        ]
-      );
-    });
-
+    const buttons = buildGalleryFilterVNodes(activeCategory).map((vnode) =>
+      vnodeToDom(vnode)
+    );
     filtersContainer.replaceChildren(...buttons);
   }
 
-  function buildGalleryItemNode(item) {
-    const aspectClass =
-      item.aspect === 'portrait'
-        ? 'is-portrait'
-        : item.aspect === 'wide'
-        ? 'is-wide'
-        : '';
-
-    const stageLabel = STAGE_DEFINITIONS[item.stage]?.label || '';
-    const catLabel = CATEGORY_DEFINITIONS[item.category]?.label || 'Remodelación';
-    const sizes =
-      item.aspect === 'wide'
-        ? '(min-width: 1120px) 620px, (min-width: 768px) 64vw, 94vw'
-        : '(min-width: 1120px) 305px, (min-width: 768px) 32vw, 46vw';
-
-    return createEl(
-      'button',
-      {
-        type: 'button',
-        className: `gallery-item ${aspectClass}`.trim(),
-        dataset: { projectId: item.id },
-        'aria-label': `Ampliar fotografía: ${item.title} (${catLabel})`,
-      },
-      [
-        createEl('img', {
-          src: item.thumb,
-          srcset: item.srcset,
-          sizes,
-          width: item.thumbWidth,
-          height: item.thumbHeight,
-          alt: item.alt,
-          loading: 'lazy',
-          decoding: 'async',
-        }),
-        stageLabel
-          ? createEl('span', {
-              className: `gallery-stage-pill is-${item.stage}`,
-              text: stageLabel,
-            })
-          : null,
-        createEl('span', { className: 'gallery-item-overlay' }, [
-          createEl('span', { className: 'gallery-item-cat', text: catLabel }),
-          createEl('span', { className: 'gallery-item-title', text: item.title }),
-        ]),
-      ]
-    );
+  function getViewportGridProfile() {
+    const width = window.innerWidth;
+    if (width >= 1120) {
+      return { cols: 4, portraitSpansTwoRows: true };
+    }
+    if (width >= 768) {
+      return { cols: 3, portraitSpansTwoRows: true };
+    }
+    return { cols: 2, portraitSpansTwoRows: false };
   }
 
-  function syncCounterAndLoadMore(visibleCount, totalCount) {
+  function getBalancedCollapsedLimit(list) {
+    const profile = getViewportGridProfile();
+    return computeBalancedGalleryLimit(list, {
+      ...profile,
+      baseLimit: GALLERY_INITIAL_LIMIT,
+    });
+  }
+
+  function syncCounterAndLoadMore(visibleCount, totalCount, collapsedLimit) {
     if (counterEl) {
       counterEl.textContent = `Mostrando ${visibleCount} de ${totalCount} fotografías reales`;
     }
 
     if (loadMoreWrap && loadMoreBtn) {
-      const remaining = totalCount - visibleCount;
-      if (remaining > 0) {
-        loadMoreWrap.hidden = false;
-        const labelSpan = loadMoreBtn.querySelector('span');
-        if (labelSpan) {
-          labelSpan.textContent = `Ver las ${remaining} fotografías restantes`;
-        }
-      } else {
+      const canCollapseOrExpand = totalCount > collapsedLimit;
+      if (!canCollapseOrExpand) {
         loadMoreWrap.hidden = true;
+        loadMoreBtn.setAttribute('aria-expanded', 'false');
+        return;
+      }
+
+      loadMoreWrap.hidden = false;
+      loadMoreBtn.setAttribute('aria-expanded', String(showAll));
+      const remaining = Math.max(0, totalCount - visibleCount);
+      const labelSpan = loadMoreBtn.querySelector('span');
+      if (labelSpan) {
+        labelSpan.textContent = showAll
+          ? 'Mostrar menos fotografías'
+          : `Ver las ${remaining} fotografías restantes`;
       }
     }
   }
 
   function renderGallery() {
     currentFilteredList = GALLERY_ITEMS.filter((item) =>
-      matchesFilter(item, activeCategory)
+      matchesGalleryFilter(item, activeCategory)
     );
 
+    const collapsedLimit = getBalancedCollapsedLimit(currentFilteredList);
     const visibleItems = showAll
       ? currentFilteredList
-      : currentFilteredList.slice(0, GALLERY_INITIAL_LIMIT);
+      : currentFilteredList.slice(0, collapsedLimit);
 
-    const itemNodes = visibleItems.map((item) => buildGalleryItemNode(item));
+    const itemNodes = visibleItems.map((item) =>
+      vnodeToDom(buildGalleryItemVNode(item))
+    );
     gridContainer.replaceChildren(...itemNodes);
-    syncCounterAndLoadMore(visibleItems.length, currentFilteredList.length);
+    syncCounterAndLoadMore(visibleItems.length, currentFilteredList.length, collapsedLimit);
   }
 
-  // Hidratación inicial: evitar reconstruir el DOM si el HTML ya viene pre-renderizado
+  // Hidratación inicial: conservar DOM pre-renderizado si ya coincide con el perfil de columnas actual
+  let activeColProfileKey = `${getViewportGridProfile().cols}`;
   const hasPrerenderedFilters = filtersContainer.querySelectorAll('[data-filter]').length > 0;
-  const hasPrerenderedItems = gridContainer.querySelectorAll('.gallery-item[data-project-id]').length > 0;
+  const prerenderedCount =
+    gridContainer.querySelectorAll('.gallery-item[data-project-id]').length;
+  const initialBalancedLimit = getBalancedCollapsedLimit(currentFilteredList);
 
   if (!hasPrerenderedFilters) {
     renderFilters();
   }
-  if (!hasPrerenderedItems) {
+  if (prerenderedCount === 0 || prerenderedCount !== initialBalancedLimit) {
     renderGallery();
   } else {
     syncCounterAndLoadMore(
-      gridContainer.querySelectorAll('.gallery-item').length,
-      currentFilteredList.length
+      prerenderedCount,
+      currentFilteredList.length,
+      initialBalancedLimit
     );
   }
+
+  // Reequilibrar el corte inicial si cambia el número de columnas del breakpoint (ej. rotar tablet)
+  window.addEventListener(
+    'resize',
+    () => {
+      const nextKey = `${getViewportGridProfile().cols}`;
+      if (nextKey === activeColProfileKey) return;
+      activeColProfileKey = nextKey;
+      if (!showAll) {
+        renderGallery();
+      }
+    },
+    { passive: true }
+  );
 
   filtersContainer.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-filter]');
@@ -178,18 +147,29 @@ export function initGallery() {
     renderFilters();
     renderGallery();
 
-    // Preservar el foco en el botón recién actualizado para usuarios de teclado
+    // Preservar el foco y desplazar suavemente la píldora activa al centro en móvil
     const updatedBtn = filtersContainer.querySelector(`[data-filter="${CSS.escape(nextFilter)}"]`);
-    updatedBtn?.focus();
+    if (updatedBtn instanceof HTMLElement) {
+      updatedBtn.focus({ preventScroll: true });
+      updatedBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
   });
 
   loadMoreBtn?.addEventListener('click', () => {
-    const previousCount = gridContainer.children.length;
-    showAll = true;
-    renderGallery();
-    const nextFocusable = gridContainer.children[previousCount];
-    if (nextFocusable instanceof HTMLElement) {
-      nextFocusable.focus();
+    if (!showAll) {
+      const previousCount = gridContainer.children.length;
+      showAll = true;
+      renderGallery();
+      const nextFocusable = gridContainer.children[previousCount];
+      if (nextFocusable instanceof HTMLElement) {
+        nextFocusable.focus({ preventScroll: true });
+      }
+    } else {
+      showAll = false;
+      renderGallery();
+      const gallerySection = document.getElementById('proyectos');
+      gallerySection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      loadMoreBtn.focus({ preventScroll: true });
     }
   });
 
@@ -199,6 +179,7 @@ export function initGallery() {
   const lbPrev = document.getElementById('lightbox-prev');
   const lbNext = document.getElementById('lightbox-next');
   const lbImg = document.getElementById('lightbox-img');
+  const lbFigure = document.getElementById('lightbox-figure');
   const lbTitle = document.getElementById('lightbox-title');
   const lbCategory = document.getElementById('lightbox-category');
   const lbCount = document.getElementById('lightbox-count');
@@ -209,15 +190,13 @@ export function initGallery() {
   });
 
   let activeTriggerEl = null;
+  let activeLoadToken = 0;
 
   function updateLightboxSlide() {
     const item = currentFilteredList[activeLightboxIndex];
     if (!item || !lbImg) return;
 
-    lbImg.src = item.src;
-    lbImg.alt = item.alt;
-    lbImg.setAttribute('width', String(item.width));
-    lbImg.setAttribute('height', String(item.height));
+    const loadToken = ++activeLoadToken;
 
     if (lbTitle) lbTitle.textContent = item.title;
     if (lbCategory) {
@@ -227,10 +206,33 @@ export function initGallery() {
       lbCount.textContent = `${activeLightboxIndex + 1} / ${currentFilteredList.length}`;
     }
 
-    // Precargar siguiente imagen de alta resolución para navegación instantánea
-    const nextIdx = (activeLightboxIndex + 1) % currentFilteredList.length;
-    const preload = new Image();
-    preload.src = currentFilteredList[nextIdx].src;
+    lbImg.alt = item.alt;
+    lbImg.setAttribute('width', String(item.width));
+    lbImg.setAttribute('height', String(item.height));
+
+    // Mostrar estado de carga suave mientras decodifica la imagen de alta resolución
+    lbFigure?.classList.add('is-loading');
+    const loader = new Image();
+    loader.onload = () => {
+      if (loadToken !== activeLoadToken) return;
+      lbImg.src = item.src;
+      lbFigure?.classList.remove('is-loading');
+    };
+    loader.onerror = () => {
+      if (loadToken !== activeLoadToken) return;
+      lbImg.src = item.src;
+      lbFigure?.classList.remove('is-loading');
+    };
+    loader.src = item.src;
+
+    // Precargar imagen anterior y siguiente para navegación instantánea
+    const len = currentFilteredList.length;
+    if (len > 1) {
+      const nextIdx = (activeLightboxIndex + 1) % len;
+      const prevIdx = (activeLightboxIndex - 1 + len) % len;
+      new Image().src = currentFilteredList[nextIdx].src;
+      new Image().src = currentFilteredList[prevIdx].src;
+    }
   }
 
   function openLightboxByProjectId(projectId, triggerEl) {
@@ -263,7 +265,6 @@ export function initGallery() {
     e.preventDefault();
     const item = currentFilteredList[activeLightboxIndex];
     const triggerToRestore = activeTriggerEl;
-    // Devolver foco si WhatsApp se abre en pestaña nueva; si abre el modal fallback, este tomará el foco
     lightboxModal.close({ restoreFocus: true });
     const msg = item
       ? `Hola, encontré Remodelaciones Jeffrey en su página web. Vi su proyecto "${item.title}" y me gustaría solicitar una cotización para un trabajo similar.`
@@ -309,31 +310,9 @@ export function initGallery() {
   // Videos reales de acabados (preload="none" para ahorrar datos móviles + pausa mutua)
   if (videosGrid) {
     if (!videosGrid.querySelector('.video-card')) {
-      const videoCards = PROJECT_VIDEOS.map((vid) => {
-        const videoEl = createEl(
-          'video',
-          {
-            controls: true,
-            preload: 'none',
-            playsinline: true,
-            poster: vid.poster,
-            'aria-label': vid.title,
-          },
-          [
-            createEl('source', { src: vid.src, type: 'video/mp4' }),
-            'Su navegador no soporta reproducción de video HTML5.',
-          ]
-        );
-
-        return createEl('article', { className: 'video-card' }, [
-          createEl('div', { className: 'video-player-wrap' }, [videoEl]),
-          createEl('div', { className: 'video-meta' }, [
-            createEl('h4', { text: vid.title }),
-            createEl('p', { text: vid.subtitle }),
-          ]),
-        ]);
-      });
-
+      const videoCards = PROJECT_VIDEOS.map((vid) =>
+        vnodeToDom(buildVideoCardVNode(vid))
+      );
       videosGrid.replaceChildren(...videoCards);
     }
 

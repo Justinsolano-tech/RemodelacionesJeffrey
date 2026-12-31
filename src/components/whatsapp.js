@@ -6,6 +6,8 @@ import {
 } from '../data/config.js';
 import { createEl, sanitizePlainText } from '../utils/dom.js';
 import { createModalController } from '../utils/modal.js';
+import { buildWorkTypeOptionVNodes } from '../utils/templates.js';
+import { vnodeToDom } from '../utils/vnode.js';
 
 /**
  * Módulo de contacto por WhatsApp y formulario de cotización.
@@ -98,6 +100,7 @@ export function selectServiceInQuoteForm(serviceId) {
   const select = document.getElementById('work-type');
   const feedback = document.getElementById('quote-service-feedback');
   const contactSection = document.getElementById('contacto');
+  const formCard = form?.closest('.contact-form-card');
 
   if (!form || !select) return;
 
@@ -108,6 +111,15 @@ export function selectServiceInQuoteForm(serviceId) {
   if (option) {
     select.value = option.value;
     select.dispatchEvent(new Event('change', { bubbles: true }));
+
+    if (formCard) {
+      formCard.classList.remove('is-highlighted');
+      void formCard.offsetWidth;
+      formCard.classList.add('is-highlighted');
+      window.setTimeout(() => {
+        formCard.classList.remove('is-highlighted');
+      }, 1800);
+    }
 
     if (feedback) {
       const quickMsg = `Hola, encontré Remodelaciones Jeffrey en su página web y me gustaría cotizar un servicio de: ${option.textContent}.`;
@@ -225,22 +237,10 @@ function ensureWorkTypeOptions(selectEl) {
 
   if (matchesPrerendered) return;
 
-  const placeholder = createEl('option', {
-    value: '',
-    disabled: true,
-    selected: true,
-    text: 'Seleccione un servicio',
-  });
-
-  const optionNodes = expected.map((opt) =>
-    createEl('option', {
-      value: opt.label,
-      text: opt.label,
-      dataset: { serviceId: opt.id },
-    })
+  const optionNodes = buildWorkTypeOptionVNodes().map((vnode) =>
+    vnodeToDom(vnode)
   );
-
-  selectEl.replaceChildren(placeholder, ...optionNodes);
+  selectEl.replaceChildren(...optionNodes);
 }
 
 function initQuoteForm() {
@@ -266,6 +266,16 @@ function initQuoteForm() {
     workType: document.getElementById('error-workType'),
     description: document.getElementById('error-description'),
   };
+
+  const descCharCount = document.getElementById('desc-char-count');
+  const updateDescCounter = () => {
+    if (!descCharCount || !fields.description) return;
+    const len = fields.description.value.length;
+    descCharCount.textContent = `${len} / ${limits.descriptionMax}`;
+    descCharCount.classList.toggle('is-near-limit', len >= limits.descriptionMax - 60);
+  };
+  updateDescCounter();
+  fields.description?.addEventListener('input', updateDescCounter);
 
   function setError(key, msg) {
     const input = fields[key];

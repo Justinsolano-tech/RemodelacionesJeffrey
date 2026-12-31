@@ -35,6 +35,13 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
+  --tap-target-min: 44px;
+
+  /* Estados semánticos sobre fondo oscuro (WCAG AA >= 4.5:1) */
+  --status-online: #34d399;
+  --status-online-ring: rgba(52, 211, 153, 0.18);
+  --error-border: #f87171;
+  --error-text: #fca5a5;
 
   /* Transiciones suaves */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -195,12 +202,6 @@ ul {
   color: var(--gold-400);
 }
 
-.eyebrow-line {
-  width: 28px;
-  height: 1px;
-  background-color: currentColor;
-}
-
 .eyebrow-small {
   display: block;
   font-size: 0.72rem;
@@ -237,7 +238,9 @@ ul {
   font-family: var(--font-display);
   font-size: clamp(2.15rem, 4.2vw, 3.35rem);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
+  line-height: 1.12;
+  max-width: 22ch;
   color: var(--charcoal-900);
 }
 
@@ -253,7 +256,8 @@ ul {
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  padding: 0.9rem 1.65rem;
+  min-height: var(--tap-target-min);
+  padding: 0.85rem 1.65rem;
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -266,8 +270,10 @@ ul {
     transform var(--transition-base);
 }
 
-.btn:hover {
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .btn:active {

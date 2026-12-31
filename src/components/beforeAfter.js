@@ -1,103 +1,69 @@
 import { BEFORE_AFTER_PAIRS } from '../data/projects.js';
-import { createEl, createSvgIcon } from '../utils/dom.js';
 import { observeRevealElements } from '../utils/reveal.js';
+import { BA_INITIAL_LIMIT, buildBeforeAfterCardVNode } from '../utils/templates.js';
+import { vnodeToDom } from '../utils/vnode.js';
 
 /**
  * Renderiza o hidrata los comparadores interactivos de Antes y Después
- * con nodos DOM seguros, `srcset` adaptable, dimensiones intrínsecas,
- * encuadre focal (`--focus-pos`) y captura local de puntero (`setPointerCapture`).
+ * con nodos DOM seguros desde la plantilla compartida, `srcset` adaptable,
+ * encuadre focal (`--focus-pos`), expansión progresiva accesible y captura local
+ * de puntero (`setPointerCapture`).
  */
 export function initBeforeAfter() {
   const container = document.getElementById('ba-grid');
+  const moreWrap = document.getElementById('ba-more-wrap');
+  const moreBtn = document.getElementById('ba-load-more');
   if (!container) return;
 
   if (!container.querySelector('[data-ba-slider]')) {
-    const cards = BEFORE_AFTER_PAIRS.map((pair) => {
-      const afterImgProps = {
-        src: pair.after.thumb,
-        srcset: pair.after.srcset,
-        sizes: '(min-width: 920px) 580px, 92vw',
-        width: pair.after.width,
-        height: pair.after.height,
-        alt: pair.after.alt,
-        className: 'ba-img',
-        loading: 'lazy',
-        decoding: 'async',
-      };
-      if (pair.after.focusPos) {
-        afterImgProps.styleProps = { '--focus-pos': pair.after.focusPos };
-      }
-
-      const beforeImgProps = {
-        src: pair.before.thumb,
-        srcset: pair.before.srcset,
-        sizes: '(min-width: 920px) 580px, 92vw',
-        width: pair.before.width,
-        height: pair.before.height,
-        alt: pair.before.alt,
-        className: 'ba-img',
-        loading: 'lazy',
-        decoding: 'async',
-      };
-      if (pair.before.focusPos) {
-        beforeImgProps.styleProps = { '--focus-pos': pair.before.focusPos };
-      }
-
-      const slider = createEl(
-        'div',
-        {
-          className: 'ba-slider',
-          dataset: { baSlider: '' },
-          styleProps: { '--pos': '50%' },
-        },
-        [
-          createEl('div', { className: 'ba-after-layer' }, [createEl('img', afterImgProps)]),
-          createEl('div', { className: 'ba-before-layer' }, [createEl('img', beforeImgProps)]),
-          createEl('span', { className: 'ba-badge ba-badge-before', text: 'ANTES' }),
-          createEl('span', { className: 'ba-badge ba-badge-after', text: 'DESPUÉS' }),
-          createEl('div', { className: 'ba-divider', 'aria-hidden': 'true' }, [
-            createEl('div', { className: 'ba-handle' }, [
-              createSvgIcon(
-                {
-                  viewBox: '0 0 24 24',
-                  width: 20,
-                  height: 20,
-                  fill: 'none',
-                  stroke: 'currentColor',
-                  'stroke-width': 2,
-                  'stroke-linecap': 'round',
-                  'stroke-linejoin': 'round',
-                },
-                [{ d: 'M8 9l-4 3 4 3M16 9l4 3-4 3' }]
-              ),
-            ]),
-          ]),
-          createEl('input', {
-            type: 'range',
-            min: 2,
-            max: 98,
-            value: 50,
-            className: 'ba-range',
-            'aria-label': `Comparar antes y después: ${pair.areaLabel}`,
-          }),
-        ]
-      );
-
-      return createEl('article', { className: 'ba-card reveal' }, [
-        slider,
-        createEl('div', { className: 'ba-info' }, [
-          createEl('span', { className: 'ba-category', text: pair.category }),
-          createEl('h3', { className: 'ba-card-title', text: pair.areaLabel }),
-          createEl('p', { className: 'ba-card-desc', text: pair.description }),
-        ]),
-      ]);
-    });
-
+    const cards = BEFORE_AFTER_PAIRS.map((pair, idx) =>
+      vnodeToDom(buildBeforeAfterCardVNode(pair, idx))
+    );
     container.replaceChildren(...cards);
   }
 
   container.querySelectorAll('[data-ba-slider]').forEach((slider) => {
     attachSliderEvents(slider);
+  });
+
+  const extraCards = Array.from(container.querySelectorAll('.ba-card.is-extra'));
+  let expanded = false;
+
+  const syncMoreButton = () => {
+    if (!moreWrap || !moreBtn) return;
+    if (extraCards.length === 0) {
+      moreWrap.hidden = true;
+      return;
+    }
+    moreWrap.hidden = false;
+    moreBtn.setAttribute('aria-expanded', String(expanded));
+    const labelSpan = moreBtn.querySelector('span');
+    if (labelSpan) {
+      labelSpan.textContent = expanded
+        ? `Mostrar menos transformaciones`
+        : `Ver ${extraCards.length} transformaciones adicionales`;
+    }
+  };
+
+  syncMoreButton();
+
+  moreBtn?.addEventListener('click', () => {
+    expanded = !expanded;
+    extraCards.forEach((card) => {
+      card.hidden = !expanded;
+    });
+    syncMoreButton();
+
+    if (expanded) {
+      observeRevealElements(container);
+      const firstExtraRange = extraCards[0]?.querySelector('.ba-range');
+      if (firstExtraRange instanceof HTMLElement) {
+        firstExtraRange.focus({ preventScroll: true });
+      }
+    } else {
+      const section = document.getElementById('antes-despues');
+      section?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   });
 
   observeRevealElements(container);
@@ -118,6 +84,8 @@ function attachSliderEvents(slider) {
   const updatePosition = (val) => {
     const clamped = Math.min(98, Math.max(2, Number(val)));
     slider.style.setProperty('--pos', `${clamped}%`);
+    slider.classList.toggle('is-near-start', clamped < 22);
+    slider.classList.toggle('is-near-end', clamped > 78);
   };
 
   range.addEventListener('input', (e) => {
@@ -138,6 +106,7 @@ function attachSliderEvents(slider) {
   slider.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     activePointerId = e.pointerId;
+    slider.classList.add('is-dragging');
     if (typeof slider.setPointerCapture === 'function') {
       try {
         slider.setPointerCapture(e.pointerId);
@@ -155,6 +124,7 @@ function attachSliderEvents(slider) {
 
   const endPointer = (e) => {
     if (activePointerId !== e.pointerId) return;
+    slider.classList.remove('is-dragging');
     if (
       typeof slider.hasPointerCapture === 'function' &&
       slider.hasPointerCapture(e.pointerId)

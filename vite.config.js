@@ -1,16 +1,46 @@
+import fs from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
-import { injectPrerenderedContent } from './src/prerender/renderStaticSections.js';
+import {
+  injectPrerenderedContent,
+  renderRobotsTxt,
+  renderSitemapXml,
+} from './src/prerender/renderStaticSections.js';
+
+/**
+ * Sincroniza `public/robots.txt` y `public/sitemap.xml` con `SITE_CONFIG.siteUrl`
+ * solo cuando cambia su contenido, manteniéndolos alineados en `dev` y `build`.
+ */
+function syncPublicSeoFiles(rootDir) {
+  const targets = [
+    { path: resolve(rootDir, 'public/robots.txt'), content: renderRobotsTxt() },
+    { path: resolve(rootDir, 'public/sitemap.xml'), content: renderSitemapXml() },
+  ];
+
+  for (const target of targets) {
+    const current = fs.existsSync(target.path) ? fs.readFileSync(target.path, 'utf8') : null;
+    if (current !== target.content) {
+      fs.writeFileSync(target.path, target.content, 'utf8');
+    }
+  }
+}
 
 /**
  * Plugin ligero de pre-renderizado estático en compilación y servidor de desarrollo.
- * Garantiza que el HTML servido contenga desde el primer byte los servicios,
- * comparadores Antes/Después, galería inicial, recorridos en video, opciones del
- * formulario y enlaces reales `wa.me` a partir de la única fuente de verdad (`src/data/`).
+ * Garantiza que `index.html`, `404.html`, `robots.txt` y `sitemap.xml` consuman
+ * `SITE_CONFIG` y `src/data/` como única fuente de verdad.
  */
 function staticContentPrerenderPlugin() {
+  const rootDir = import.meta.dirname;
+
   return {
     name: 'remodelaciones-jeffrey-prerender',
+    buildStart() {
+      syncPublicSeoFiles(rootDir);
+    },
+    configureServer() {
+      syncPublicSeoFiles(rootDir);
+    },
     transformIndexHtml: {
       order: 'pre',
       handler(html) {

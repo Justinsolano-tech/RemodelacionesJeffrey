@@ -1,6 +1,7 @@
-import { SITE_CONFIG, resolveImageAsset } from '../data/config.js';
-import { createEl } from '../utils/dom.js';
+import { SITE_CONFIG } from '../data/config.js';
 import { observeRevealElements } from '../utils/reveal.js';
+import { buildServiceCardVNode } from '../utils/templates.js';
+import { vnodeToDom } from '../utils/vnode.js';
 import { openWhatsAppWithMessage, selectServiceInQuoteForm } from './whatsapp.js';
 
 /**
@@ -13,78 +14,9 @@ export function initServices() {
   if (!grid) return;
 
   if (!grid.querySelector('.service-card')) {
-    const cards = SITE_CONFIG.services.map((service) => {
-      const imgAsset = resolveImageAsset(service.image);
-
-      const mediaChildren = [
-        createEl('img', {
-          src: imgAsset.thumb,
-          srcset: imgAsset.srcset,
-          sizes: '(min-width: 1080px) 420px, (min-width: 680px) 46vw, 92vw',
-          width: imgAsset.thumbWidth,
-          height: imgAsset.thumbHeight,
-          alt: service.imageAlt,
-          loading: 'lazy',
-          decoding: 'async',
-        }),
-        createEl('span', {
-          className: 'service-num',
-          'aria-hidden': 'true',
-          text: service.number,
-        }),
-      ];
-
-      if (service.badge) {
-        mediaChildren.push(
-          createEl('span', {
-            className: 'service-badge',
-            text: service.badge,
-          })
-        );
-      }
-
-      const whatsappMsg = `Hola, encontré Remodelaciones Jeffrey en su página web y me gustaría solicitar información sobre un trabajo de ${service.title.toLowerCase()}.`;
-
-      return createEl(
-        'article',
-        {
-          className: 'service-card reveal',
-          dataset: { serviceId: service.id },
-        },
-        [
-          createEl('div', { className: 'service-media' }, mediaChildren),
-          createEl('div', { className: 'service-body' }, [
-            createEl('h3', { className: 'service-title', text: service.title }),
-            createEl('p', { className: 'service-desc', text: service.description }),
-            createEl('div', { className: 'service-footer' }, [
-              createEl(
-                'button',
-                {
-                  type: 'button',
-                  className: 'service-action js-service-quote',
-                  dataset: { serviceId: service.id },
-                },
-                [
-                  createEl('span', { text: 'Solicitar cotización' }),
-                  createEl('span', { 'aria-hidden': 'true', text: '→' }),
-                ]
-              ),
-              createEl(
-                'button',
-                {
-                  type: 'button',
-                  className: 'service-wa-direct js-service-wa-direct',
-                  'aria-label': `Consultar por ${service.title} directo en WhatsApp`,
-                  dataset: { waMessage: whatsappMsg },
-                },
-                [createEl('span', { text: 'WhatsApp directo' })]
-              ),
-            ]),
-          ]),
-        ]
-      );
-    });
-
+    const cards = SITE_CONFIG.services.map((service) =>
+      vnodeToDom(buildServiceCardVNode(service))
+    );
     grid.replaceChildren(...cards);
   }
 

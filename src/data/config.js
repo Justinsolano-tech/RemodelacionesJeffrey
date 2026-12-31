@@ -28,16 +28,21 @@ export const STAGE_DEFINITIONS = Object.freeze({
   proceso: Object.freeze({ id: 'proceso', label: 'En ejecución' }),
 });
 
+const PRIMARY_WHATSAPP_NUMBER = '50684981055';
+const CLEAN_PRIMARY_PHONE = PRIMARY_WHATSAPP_NUMBER.replace(/[^\d]/g, '');
+
 export const SITE_CONFIG = Object.freeze({
   businessName: 'Remodelaciones Jeffrey',
   shortName: 'Jeffrey',
   siteUrl: 'https://remodelacionesjeffrey.sronnyjose979.workers.dev',
+  sitemapLastMod: '2026-12-08',
   location: 'Gran Área Metropolitana (GAM), Costa Rica',
 
-  // Número oficial de WhatsApp y teléfono confirmado para atención comercial
-  WHATSAPP_NUMBER: '50684981055',
+  // Número oficial de WhatsApp y teléfono derivados de una sola constante para evitar desincronización
+  WHATSAPP_NUMBER: CLEAN_PRIMARY_PHONE,
+  phoneE164: CLEAN_PRIMARY_PHONE ? `+${CLEAN_PRIMARY_PHONE}` : '',
   phoneDisplay: '+506 8498-1055',
-  phoneHref: 'tel:+50684981055',
+  phoneHref: CLEAN_PRIMARY_PHONE ? `tel:+${CLEAN_PRIMARY_PHONE}` : '#contacto',
 
   // Límite seguro para la URL wa.me y los campos del formulario
   maxWhatsAppMessageLength: 1500,

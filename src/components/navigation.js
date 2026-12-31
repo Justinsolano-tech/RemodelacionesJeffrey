@@ -1,5 +1,7 @@
-import { SITE_CONFIG, resolveImageAsset } from '../data/config.js';
-import { createEl, setBackgroundInert, trapTabFocus } from '../utils/dom.js';
+import { SITE_CONFIG } from '../data/config.js';
+import { setBackgroundInert, trapTabFocus } from '../utils/dom.js';
+import { buildHeroThumbVNode } from '../utils/templates.js';
+import { vnodeToDom } from '../utils/vnode.js';
 
 /**
  * Controla el encabezado sticky, el menú hamburguesa móvil accesible (teclado,
@@ -136,44 +138,19 @@ export function initNavigationAndUI() {
     sections.forEach((sec) => spyObserver.observe(sec));
   }
 
-  // Selector interactivo de fotografías reales en portada (Hero) desde fuente centralizada
+  // Selector interactivo de fotografías reales en portada (Hero) desde plantilla compartida
   const heroBg = document.getElementById('hero-bg-img');
   const heroCaption = document.getElementById('hero-caption');
   const heroThumbsContainer = document.getElementById('hero-thumbs');
 
   if (heroThumbsContainer && !heroThumbsContainer.querySelector('.hero-thumb')) {
-    const thumbButtons = SITE_CONFIG.heroSlides.map((slide, idx) => {
-      const asset = resolveImageAsset(slide.file);
-      const isActive = idx === 0;
-      return createEl(
-        'button',
-        {
-          type: 'button',
-          className: `hero-thumb ${isActive ? 'is-active' : ''}`.trim(),
-          'aria-pressed': String(isActive),
-          dataset: {
-            heroSrc: asset.src,
-            heroSrcset: asset.srcset,
-            heroWidth: asset.width,
-            heroHeight: asset.height,
-            heroCaption: slide.caption,
-            heroAlt: slide.heroAlt,
-          },
-          'aria-label': `Ver fotografía: ${slide.caption}`,
-        },
-        [
-          createEl('img', {
-            src: asset.thumb,
-            width: asset.thumbWidth,
-            height: asset.thumbHeight,
-            alt: slide.thumbAlt,
-            decoding: 'async',
-          }),
-        ]
-      );
-    });
+    const thumbButtons = SITE_CONFIG.heroSlides.map((slide, idx) =>
+      vnodeToDom(buildHeroThumbVNode(slide, idx))
+    );
     heroThumbsContainer.replaceChildren(...thumbButtons);
   }
+
+  let heroLoadToken = 0;
 
   heroThumbsContainer?.addEventListener('click', (e) => {
     const thumb = e.target.closest('.hero-thumb');
@@ -187,6 +164,8 @@ export function initNavigationAndUI() {
     const nextH = thumb.dataset.heroHeight;
     if (!nextSrc) return;
 
+    const currentToken = ++heroLoadToken;
+
     heroThumbsContainer.querySelectorAll('.hero-thumb').forEach((el) => {
       el.classList.remove('is-active');
       el.setAttribute('aria-pressed', 'false');
@@ -195,8 +174,8 @@ export function initNavigationAndUI() {
     thumb.setAttribute('aria-pressed', 'true');
 
     heroBg.classList.add('is-fading');
-    const preload = new Image();
-    preload.onload = () => {
+    const applyHeroAsset = () => {
+      if (currentToken !== heroLoadToken) return;
       if (nextSrcset) {
         heroBg.setAttribute('srcset', nextSrcset);
       }
@@ -211,6 +190,38 @@ export function initNavigationAndUI() {
       if (heroCaption) heroCaption.textContent = nextCaption;
       heroBg.classList.remove('is-fading');
     };
+
+    const preload = new Image();
+    preload.onload = applyHeroAsset;
+    preload.onerror = applyHeroAsset;
     preload.src = nextSrc;
   });
+
+  // Ocultar .whatsapp-fab al llegar a la sección #contacto (y mantenerlo oculto en el footer)
+  // para dejar un único punto de contacto limpio sin tapar controles
+  const whatsappFab = document.getElementById('whatsapp-fab');
+  const contactSection = document.getElementById('contacto');
+  const siteFooter = document.querySelector('.site-footer');
+
+  if (whatsappFab && contactSection) {
+    const updateFabVisibility = () => {
+      const contactTop = contactSection.getBoundingClientRect().top;
+      const footerTop = siteFooter ? siteFooter.getBoundingClientRect().top : Infinity;
+      // Ocultar en cuanto la sección #contacto entra en la ventana inferior (a ~120px del borde inferior) o ya la hemos pasado hacia el footer
+      const reachedContact =
+        contactTop <= window.innerHeight - 100 || footerTop <= window.innerHeight;
+
+      whatsappFab.classList.toggle('is-docked', reachedContact);
+      whatsappFab.setAttribute('aria-hidden', String(reachedContact));
+      if (reachedContact) {
+        whatsappFab.setAttribute('tabindex', '-1');
+      } else {
+        whatsappFab.removeAttribute('tabindex');
+      }
+    };
+
+    window.addEventListener('scroll', updateFabVisibility, { passive: true });
+    window.addEventListener('resize', updateFabVisibility, { passive: true });
+    updateFabVisibility();
+  }
 }

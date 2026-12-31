@@ -27,6 +27,9 @@ npm install
 # Ejecutar servidor de desarrollo
 npm run dev
 
+# Generar automáticamente miniaturas faltantes (680px) y sincronizar src/data/mediaMeta.js
+npm run media:sync
+
 # Generar versión optimizada de producción en dist/
 npm run build
 
@@ -39,5 +42,5 @@ npm run preview
 
 ## Configuración de WhatsApp y Dominio
 
-- **WhatsApp y Teléfono:** El número oficial (`50684981055`) está configurado en `src/data/config.js` (`SITE_CONFIG.WHATSAPP_NUMBER`) y reflejado en `index.html` (JSON-LD y enlaces `tel:`). Si algún día se cambia, actualice ambos puntos y ejecute `npm run build && npm run check`.
-- **Dominio y HSTS:** Actualmente el sitio opera sobre `remodelacionesjeffrey.sronnyjose979.workers.dev`, por lo que `Strict-Transport-Security` en `public/_headers` se mantiene sin `includeSubDomains` ni `preload` para no afectar alcances compartidos. Cuando se conecte un dominio propio definitivo, actualice `SITE_CONFIG.siteUrl` y las URLs canónicas/Open Graph en `index.html`, `public/robots.txt` y `public/sitemap.xml`.
+- **WhatsApp y Teléfono:** El número oficial (`50684981055`, formato visible y `tel:`) está centralizado únicamente en `src/data/config.js` (`SITE_CONFIG.WHATSAPP_NUMBER`, `phoneE164`, `phoneDisplay`, `phoneHref`) y se inyecta automáticamente en `index.html` y `404.html` durante `dev` y `build`. Si algún día se cambia, actualice `src/data/config.js` y ejecute `npm run build && npm run check`.
+- **Dominio y HSTS:** Actualmente el sitio opera sobre `remodelacionesjeffrey.sronnyjose979.workers.dev`, por lo que `Strict-Transport-Security` en `public/_headers` se mantiene sin `includeSubDomains` ni `preload` para no afectar alcances compartidos. Cuando se conecte un dominio propio definitivo, actualice únicamente `SITE_CONFIG.siteUrl` en `src/data/config.js` y ejecute `npm run build` (lo cual sincroniza automáticamente `index.html`, `public/robots.txt` y `public/sitemap.xml`).

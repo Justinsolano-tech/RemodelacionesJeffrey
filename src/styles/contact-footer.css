@@ -52,8 +52,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #34d399;
-  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
+  background-color: var(--status-online);
+  box-shadow: 0 0 0 4px var(--status-online-ring);
 }
 
 .contact-direct-text {
@@ -101,6 +101,12 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-lg);
   padding: clamp(1.6rem, 4vw, 2.6rem);
+  transition: border-color 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+}
+
+.contact-form-card.is-highlighted {
+  border-color: var(--gold-400);
+  box-shadow: 0 0 0 1px var(--gold-border), 0 22px 48px -18px rgba(0, 0, 0, 0.6);
 }
 
 .form-card-title {
@@ -166,6 +172,23 @@
   gap: 0.45rem;
 }
 
+.form-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.field-char-count {
+  font-size: 0.75rem;
+  color: var(--gray-400);
+  font-variant-numeric: tabular-nums;
+}
+
+.field-char-count.is-near-limit {
+  color: var(--gold-400);
+}
+
 .form-group label {
   font-size: 0.84rem;
   font-weight: 500;
@@ -180,13 +203,22 @@
 .form-group select,
 .form-group textarea {
   width: 100%;
+  min-height: 46px;
   padding: 0.82rem 1rem;
   background-color: var(--charcoal-800);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-sm);
   color: var(--white);
-  font-size: 0.95rem;
+  font-size: 1rem;
   transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.form-group select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d4b785' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
 }
 
 .form-group input::placeholder,
@@ -212,12 +244,12 @@
 .form-group.has-error input,
 .form-group.has-error select,
 .form-group.has-error textarea {
-  border-color: #f87171;
+  border-color: var(--error-border);
 }
 
 .field-error {
   font-size: 0.78rem;
-  color: #fca5a5;
+  color: var(--error-text);
   min-height: 1em;
 }
 
@@ -237,7 +269,7 @@
 
 /* FOOTER */
 .site-footer {
-  background-color: #09090b;
+  background-color: var(--charcoal-950);
   color: var(--gray-300);
   padding-top: 4rem;
   padding-bottom: 2rem;
